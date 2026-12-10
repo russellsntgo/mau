@@ -1,0 +1,335 @@
+@page "/simulator"
+@implements IDisposable
+
+@* This is the original Mau DFA demo. It was the home page before,
+   now it is its own page. Nothing in it was changed except the header,
+   which moved to MainLayout so every page has it. *@
+
+<PageTitle>DFA Simulator - Mau</PageTitle>
+
+<div class="container wide page">
+
+    <!-- first row: ingredient input on the left, diagram of R on the right -->
+    <div class="top-row">
+
+        <section class="panel">
+            <h2>Ingredients</h2>
+            <p class="hint">Type ingredients in English or Filipino. <strong class="hint-key">End each one with a comma or Enter.</strong></p>
+
+            <textarea class="input-box" rows="3" spellcheck="false"
+                      placeholder="ex. manok, bawang, toyo, suka,"
+                      value="@text" @oninput="OnType"></textarea>
+
+            <div class="row">
+                <span class="gray">Try:</span>
+                @foreach (string example in examples)
+                {
+                    <button class="btn" @onclick="() => TypeExample(example)">@example.TrimEnd(',')</button>
+                }
+                <button class="btn" @onclick="ClearText">Clear</button>
+            </div>
+
+            <!-- ingredients that were accepted -->
+            <div class="row">
+                @foreach (Rule rule in machine.Rules)
+                {
+                    <span class="chip">
+                        @rule.Word
+                        @if (rule.Word != rule.Ingredient)
+                        {
+                            <small>= @rule.Ingredient</small>
+                        }
+                        <button title="Remove" @onclick="() => RemoveIngredient(rule)">x</button>
+                    </span>
+                }
+            </div>
+
+            @if (machine.Q == MauMachine.R.REJECT && machine.Warnings.Count > 0)
+            {
+                <p class="warning">"@machine.Warnings[machine.Warnings.Count - 1]" is not in the ingredient list. R went to q_rej so it was not added.</p>
+            }
+            else if (machine.Q == MauMachine.R.DEAD)
+            {
+                <p class="warning">"@machine.Word" does not match any ingredient. R is in the dead state.</p>
+            }
+
+            @if (machine.WordStart >= 0 && machine.GetSuggestions().Count > 0)
+            {
+                <div class="row">
+                    <span class="gray">Suggestions:</span>
+                    @foreach (string word in machine.GetSuggestions().Take(10))
+                    {
+                        <button class="btn mono" @onclick="() => UseSuggestion(word)">@word</button>
+                    }
+                </div>
+            }
+
+            <!-- current state of M -->
+            <div class="status">
+                <div>
+                    <span class="label">State of M</span>
+                    <code>( @MauMachine.R.StateName(shown.Q) , @MauMachine.N.SetToString(shown.C, 4) )</code>
+                </div>
+                <div>
+                    <span class="label">Moves</span>
+                    <b>@shown.Moves.Count</b>
+                </div>
+                <div>
+                    <span class="label">Dishes left</span>
+                    <b>@DishNarrowingMachine.CountDishes(shown.C) / @MauMachine.N.Dishes.Count</b>
+                </div>
+            </div>
+
+            <div class="replay">
+                <label for="replay">Replay letter by letter</label>
+                <input id="replay" type="range" min="0" max="@machine.Moves.Count" value="@step" @oninput="OnSlider" />
+                @if (step == machine.Moves.Count)
+                {
+                    <span class="gray">live</span>
+                }
+                else
+                {
+                    <span class="gray">move @step of @machine.Moves.Count</span>
+                }
+            </div>
+            <p class="gray small">@message</p>
+        </section>
+
+        <section class="panel lexicon">
+            <h2>Ingredient Recognizer R <small>trie DFA over characters</small></h2>
+            <LexiconDiagram M="shown" />
+            <div class="legend">
+                <span class="dot start"></span> q_ε (start)
+                <span class="dot prefix"></span> prefix
+                <span class="dot full"></span> complete name
+                <span class="dot dead"></span> dead
+                <span class="dot acc"></span> q_acc
+                <span class="dot rej"></span> q_rej
+            </div>
+            <p class="note justify">All names share one trie, with common prefixes (e.g., "ba") sharing states. The navy path shows the current input, green states are complete names, and delimiters (comma or Enter) lead to q_acc or q_rej depending on whether the name is complete. Invalid letters go to dead. For readability, only the current word's arrows are shown, while q_acc and q_rej return transitions are omitted. R remains a complete DFA, with all transitions defined in the table.</p>
+        </section>
+    </div>
+
+    <!-- second row: diagram of N -->
+    <section class="panel narrowing">
+        <h2>Dish Narrowing Machine N <small>state = set C of dishes that are still possible</small></h2>
+        <DishDiagram M="shown" />
+        <div class="legend">
+            <span class="dot box many"></span> many dishes
+            <span class="dot box one"></span> one dish
+            <span class="dot box none"></span> ∅ (trap state, not accepting)
+        </div>
+        <p class="note">
+            Reading ingredient x moves N from C to C ∩ Dish(x). The navy arrows are the path N took and the state with the thick border is the current state.
+            Double borders are accepting states. Every state has a move for every ingredient typed: a self-loop means the ingredient did not remove any dish, so N stays in the same state. ∅ is the dead (trap) state; it only shows up when no dish has all the ingredients.
+        </p>
+    </section>
+
+    <!-- third row: the recommended dishes -->
+    <section class="panel">
+        <h2>Recommended dishes <small>@DishNarrowingMachine.CountDishes(shown.C) found, sorted by fewest missing ingredients</small></h2>
+        @if (!DishNarrowingMachine.IsAccepting(shown.C))
+        {
+            <p class="warning">No dish has all the ingredients you typed (N is in ∅). Remove an ingredient to go back.</p>
+        }
+        <div class="dishes">
+            @foreach (DishResult result in shown.GetResults())
+            {
+                <details class="dish">
+                    <summary>
+                        <b>@result.Dish.Name</b>
+                        <span class="gray">
+                            @result.Dish.Code | @result.Dish.CookTime mins |
+                            @if (result.Missing.Count == 0)
+                            {
+                                <text>you have everything</text>
+                            }
+                            else
+                            {
+                                <text>@result.Missing.Count more needed</text>
+                            }
+                        </span>
+                    </summary>
+                    <p class="gray">@result.Dish.Description</p>
+                    <h4>Ingredients</h4>
+                    <ul>
+                        @foreach (Ingredient ing in result.Dish.Ingredients)
+                        {
+                            bool have = !result.Missing.Contains(ing.Name);
+                            <li class="@(have ? "have" : "")">@(have ? "✓" : "○") <b>@ing.Name</b> - @ing.Amount</li>
+                        }
+                    </ul>
+                    <h4>Steps</h4>
+                    <ol>
+                        @foreach (string s in result.Dish.Steps)
+                        {
+                            <li>@s</li>
+                        }
+                    </ol>
+                </details>
+            }
+        </div>
+    </section>
+
+    <!-- fourth row: trace table -->
+    <section class="panel">
+        <h2>Trace of M <small>one row for each symbol</small></h2>
+        <div class="table-box">
+            <table>
+                <thead>
+                    <tr><th>#</th><th>Symbol</th><th>R from</th><th>R to</th><th>N</th><th>|C|</th></tr>
+                </thead>
+                <tbody>
+                    @for (int i = machine.Moves.Count - 1; i >= 0; i--)
+                    {
+                        Move mv = machine.Moves[i];
+                        <tr class="@(mv.Number == step ? "selected" : "")" @onclick="() => GoToStep(mv.Number)">
+                            <td>@mv.Number</td>
+                            <td>@ShowSymbol(mv.Symbol)</td>
+                            <td>@MauMachine.R.StateName(mv.FromQ)</td>
+                            <td>@MauMachine.R.StateName(mv.ToQ)</td>
+                            <td>@MoveText(mv)</td>
+                            <td>@DishNarrowingMachine.CountDishes(mv.ToC)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="footer">
+        R has @MauMachine.R.TotalStates() states | @IngredientList.Words.Count words for @IngredientList.MainNames.Count ingredients | @DishList.Dishes.Count dishes
+    </footer>
+</div>
+
+@code {
+    string[] examples = { "manok, bawang, toyo,", "baboy, sampalok,", "gata, sili,", "chiken, egg," };
+
+    string text = "";                          // text in the text box
+    MauMachine machine = new MauMachine();     // machine after reading all the text
+    MauMachine shown = new MauMachine();       // machine shown on the page (different when using the replay slider)
+    int step = 0;                              // position of the replay slider
+    string message = "M starts in (q_ε, D).";
+    CancellationTokenSource? typing;           // for the example buttons
+
+    // called every time the text changes
+    void UpdateText(string newText)
+    {
+        if (newText.StartsWith(text, StringComparison.Ordinal))
+        {
+            // the user typed at the end, so we only read the new characters
+            int before = machine.Moves.Count;
+            for (int i = text.Length; i < newText.Length; i++)
+            {
+                machine.ReadChar(newText[i], i);
+            }
+            if (newText.Length > text.Length)
+                message = "Typed at the end: M made " + (machine.Moves.Count - before) + " move(s).";
+        }
+        else
+        {
+            // the user deleted or edited something, so we run the machine again from the start
+            machine = MauMachine.RunText(newText);
+            message = "Edited: M was run again from the start state (q_ε, D).";
+        }
+
+        text = newText;
+        step = machine.Moves.Count;
+        shown = machine;
+    }
+
+    void OnType(ChangeEventArgs e)
+    {
+        StopTyping();
+        UpdateText(e.Value?.ToString() ?? "");
+    }
+
+    void OnSlider(ChangeEventArgs e)
+    {
+        GoToStep(int.Parse(e.Value?.ToString() ?? "0"));
+    }
+
+    // show the machine after a number of moves
+    void GoToStep(int n)
+    {
+        step = Math.Clamp(n, 0, machine.Moves.Count);
+        if (step == machine.Moves.Count)
+            shown = machine;
+        else
+            shown = MauMachine.RunText(text, step);
+    }
+
+    void ClearText()
+    {
+        StopTyping();
+        UpdateText("");
+    }
+
+    // replace the current word with the suggestion
+    void UseSuggestion(string word)
+    {
+        UpdateText(text.Substring(0, machine.WordStart) + word + ", ");
+    }
+
+    // remove an ingredient and its comma from the text
+    void RemoveIngredient(Rule rule)
+    {
+        int end = rule.End + 1;
+        while (end < text.Length && text[end] == ' ')
+            end++;
+        UpdateText(text.Remove(rule.Start, end - rule.Start));
+    }
+
+    // types an example one letter at a time so you can see each move
+    async Task TypeExample(string example)
+    {
+        StopTyping();
+        typing = new CancellationTokenSource();
+        CancellationToken token = typing.Token;
+        UpdateText("");
+
+        try
+        {
+            foreach (char c in example + " ")
+            {
+                int delay = 170;
+                if (c == ',') delay = 450;
+                await Task.Delay(delay, token);
+                UpdateText(text + c);
+                StateHasChanged();
+            }
+        }
+        catch (TaskCanceledException)
+        {
+            // stopped because the user typed or clicked something else
+        }
+    }
+
+    void StopTyping()
+    {
+        if (typing != null)
+        {
+            typing.Cancel();
+            typing = null;
+        }
+    }
+
+    string ShowSymbol(char c)
+    {
+        if (c == ' ') return "␣";
+        if (c == '\n') return "↵";
+        return c.ToString();
+    }
+
+    string MoveText(Move mv)
+    {
+        if (mv.Ingredient != null) return "reads " + mv.Ingredient;
+        if (mv.Rejected != null) return "warning: " + mv.Rejected;
+        return "-";
+    }
+
+    public void Dispose()
+    {
+        StopTyping();
+    }
+}

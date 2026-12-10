@@ -1,0 +1,32 @@
+@* The photo of a dish, from wwwroot/images/dishes (ex. 04-pork-adobo.jpg).
+   Kind = "banner" (top of a dish card), "ring" (small round one), "big" (recipe page)
+   or "hero" (home page) *@
+
+@if (Kind == "ring")
+{
+    <img class="photo-ring" src="@Photo(Dish)" alt="" loading="lazy" />
+}
+else if (Kind == "big")
+{
+    <img class="recipe-photo" src="@Photo(Dish)" alt="Photo of @Dish.Name" />
+}
+else if (Kind == "hero")
+{
+    <img class="hero-photo" src="@Photo(Dish)" alt="Photo of @Dish.Name" />
+}
+else
+{
+    <img class="photo-banner" src="@Photo(Dish)" alt="" loading="lazy" />
+}
+
+@code {
+    [Parameter] public Dish Dish { get; set; } = new Dish();
+    [Parameter] public string Kind { get; set; } = "banner";
+
+    // "Pork Adobo" (d4) -> images/dishes/04-pork-adobo.jpg
+    public static string Photo(Dish dish)
+    {
+        string slug = dish.Name.ToLower().Replace(" ", "-").Replace("'", "");
+        return "images/dishes/" + dish.Id.ToString("00") + "-" + slug + ".jpg";
+    }
+}

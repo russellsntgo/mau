@@ -1,0 +1,33 @@
+<!-- "Clear all" link that asks first -->
+<div class="row" style="margin-top: 16px;">
+    @if (!asking)
+    {
+        <button class="plain-link" @onclick="() => asking = true">Clear all</button>
+    }
+    else
+    {
+        <span>Delete all @Count @What?</span>
+        <button class="button primary small" @onclick="Clear">Yes, clear all</button>
+        <button class="button outline small" @onclick="() => asking = false">Cancel</button>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Count { get; set; }
+
+    [Parameter]
+    public string What { get; set; } = "";
+
+    [Parameter]
+    public Func<Task>? OnClear { get; set; }
+
+    bool asking = false;
+
+    async Task Clear()
+    {
+        asking = false;
+        if (OnClear != null)
+            await OnClear();
+    }
+}

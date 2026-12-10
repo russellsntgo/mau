@@ -1,0 +1,952 @@
+{
+  "source": "Panlasang Pinoy (panlasangpinoy.com)",
+  "retrieved": "2026-12-10",
+  "note": "Ingredient lists follow each recipe card. Descriptions and steps are written in our own words; open source_url for the original recipe. closest_match is true only when the exact dish wasn't on the site.",
+  "dishes": [
+    {
+      "id": 1,
+      "name": "Tortang Talong",
+      "description": "Filipino eggplant omelet: charred, peeled eggplant is flattened, dipped in egg and pan-fried.",
+      "servings": 4,
+      "ingredients": ["4 pieces Chinese eggplant", "4 eggs", "1/2 teaspoon salt", "4 to 6 tablespoons cooking oil, as needed"],
+      "steps": [
+        "Roast the eggplants over an open flame or grill, turning, until the skin is blackened and the flesh is soft.",
+        "Cool slightly, then peel off the burnt skin, keeping the stem on.",
+        "Press each eggplant flat with a fork into a wide oval without tearing it.",
+        "Beat the eggs with the salt in a wide bowl.",
+        "Coat each eggplant on both sides in the egg, spooning more egg over any gaps.",
+        "Fry in about 1 tablespoon of oil over medium heat for 3–4 minutes until set and golden underneath, then flip and cook 2–3 minutes more.",
+        "Repeat with the remaining eggplants, adding oil as needed.",
+        "Serve warm with rice and banana ketchup."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-vegetable-food-eggplant-omelet-tortang-talong-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "name": "Pork Chop",
+      "description": "Simple pan-fried pork chops seasoned with salt, pepper and garlic powder, cooked low and slow so they stay juicy.",
+      "servings": 4,
+      "ingredients": ["4 pork chops", "2 teaspoons salt", "1 teaspoon ground black pepper", "2 teaspoons garlic powder", "6 tablespoons cooking oil"],
+      "steps": [
+        "Combine the salt, pepper and garlic powder.",
+        "Rub the seasoning all over the pork chops and let them sit for 1 hour.",
+        "Heat the oil in a frying pan.",
+        "Add the chops to the hot oil, then turn the heat down to low.",
+        "Fry 8–10 minutes per side, taking care not to overcook.",
+        "Plate and serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/fried-pork-chops/",
+      "closest_match": false,
+      "notes": "The site has many pork chop recipes; this is the basic fried version."
+    },
+    {
+      "id": 3,
+      "name": "Bistek Tagalog",
+      "description": "Filipino beefsteak: thin beef slices marinated in soy sauce and calamansi, braised in a salty-sour sauce and topped with onion rings.",
+      "servings": 5,
+      "ingredients": ["1 1/2 lbs beef sirloin, thinly sliced", "5 tablespoons soy sauce", "4 pieces calamansi or 1 lemon", "1/2 teaspoon ground black pepper", "3 cloves garlic, minced", "3 pieces onion, sliced into rings", "4 tablespoons cooking oil", "1 cup water", "1 pinch salt"],
+      "steps": [
+        "Marinate the beef in soy sauce, calamansi (or lemon) juice and pepper for at least 1 hour, ideally overnight.",
+        "Fry half of the onion rings in hot oil until soft; set aside.",
+        "Drain the beef, keeping the marinade. Sear the beef about 1 minute per side in the same pan; set aside.",
+        "Sauté the garlic and the rest of the onions until soft, adding oil if needed.",
+        "Pour in the reserved marinade and the water and bring to a boil.",
+        "Return the beef, cover and simmer until tender, adding water if it dries out.",
+        "Adjust with salt and pepper, then top with the fried onions.",
+        "Serve hot with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/bistek-tagalog-beefsteak-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 4,
+      "name": "Pork Adobo",
+      "description": "Classic Filipino pork belly braised in soy sauce, vinegar, garlic, bay leaves and peppercorns.",
+      "servings": 4,
+      "ingredients": ["2 lbs pork belly", "2 tablespoons garlic", "5 dried bay leaves", "4 tablespoons vinegar", "1/2 cup soy sauce", "1 tablespoon peppercorns", "2 cups water", "Salt to taste"],
+      "steps": [
+        "Marinate the pork in soy sauce and garlic for at least 1 hour.",
+        "Heat a pot and briefly sear the pork.",
+        "Pour in the leftover marinade with the garlic.",
+        "Add the water, peppercorns and bay leaves; boil, then simmer 40 minutes to 1 hour until tender.",
+        "Add the vinegar and simmer another 12–15 minutes.",
+        "Season with salt and serve hot over rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-food-pork-adobo-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 5,
+      "name": "Lechon Kawali",
+      "description": "Pork belly boiled until tender, then deep-fried until the skin is puffed and crackling.",
+      "servings": 6,
+      "ingredients": ["2 lbs pork belly, skin on", "2 tablespoons salt, divided", "2 tablespoons whole peppercorns", "5 pieces dried bay leaves", "3 cups cooking oil for deep frying", "Water, enough to cover the pork"],
+      "steps": [
+        "Bring a deep pot of water to a boil.",
+        "Add the pork, 1 tablespoon salt, peppercorns and bay leaves; boil 30–45 minutes until fork-tender.",
+        "Lift out the pork and let it cool on a rack.",
+        "Rub the remaining salt over the pork, especially the skin, and air-dry for at least 30 minutes.",
+        "Heat the oil to 350°F (175°C).",
+        "Carefully lower in the pork and fry 7–10 minutes, turning now and then; partly cover to reduce splatter.",
+        "Once the skin is golden and crisp, drain on a rack.",
+        "Rest 5 minutes, slice and serve with lechon sauce or spiced vinegar."
+      ],
+      "source_url": "https://panlasangpinoy.com/lechon-kawali/",
+      "closest_match": false,
+      "notes": "Recipe card lists the water as '34 oz'; we wrote 'enough to cover' since the pork must be submerged."
+    },
+    {
+      "id": 6,
+      "name": "Ginisang Ampalaya",
+      "description": "Sautéed bitter melon with tomato, onion, garlic and scrambled egg.",
+      "servings": 4,
+      "ingredients": ["3 pieces ampalaya (bitter melon), cleaned and thinly sliced", "3 eggs, beaten", "2 pieces tomatoes, diced", "2 pieces onions, sliced", "5 cloves garlic, minced", "1/2 teaspoon ground black pepper", "4 grams Maggi Magic Sarap", "3 tablespoons cooking oil"],
+      "steps": [
+        "Thinly slice the ampalaya.",
+        "Heat the oil over medium heat.",
+        "Sauté the garlic, onion and tomato until the onion is soft and the tomato breaks down.",
+        "Add the ampalaya and cook about 1 1/2 minutes.",
+        "Season with black pepper.",
+        "Pour in the eggs, let them set for about 20 seconds, then cook 1 minute more.",
+        "Stir in the Magic Sarap.",
+        "Serve hot with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/healthy-bitter-melon-ginisang-ampalaya-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 7,
+      "name": "Ginisang Sayote",
+      "description": "Sautéed chayote with ground pork, garlic, onion and tomato.",
+      "servings": null,
+      "ingredients": ["3 medium chayote, peeled, seeded and sliced", "5 cloves garlic, crushed", "1 medium onion, sliced", "1 medium tomato, chopped", "1/4 lb ground pork", "2 tablespoons cooking oil", "1 teaspoon salt", "1/2 teaspoon ground black pepper"],
+      "steps": [
+        "Heat the oil in a pan.",
+        "Sauté the garlic, onion and tomato.",
+        "When the tomato is soft, add the ground pork and cook 6–8 minutes.",
+        "Stir in the chayote.",
+        "Cover, bring to a boil, then simmer 7–10 minutes.",
+        "Season with salt and pepper.",
+        "Serve with hot rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/ginisang-sayote-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 8,
+      "name": "Ginataang Kalabasa at Sitaw",
+      "description": "Squash and string beans simmered in coconut milk with crispy pork.",
+      "servings": 6,
+      "ingredients": ["1 1/2 lbs calabaza squash, cubed", "18 pieces string beans (sitaw)", "1 Knorr pork cube", "3 oz pork (pork belly recommended)", "4 cups coconut milk", "1 onion, chopped", "2 thumbs ginger, cut into strips", "5 cloves garlic, crushed", "1/4 teaspoon ground black pepper", "1 tablespoon cooking oil", "Fish sauce to taste"],
+      "steps": [
+        "Fry the pork in hot oil until browned and crisp.",
+        "Add the garlic, onion and ginger and cook until the onion softens.",
+        "Pour in the coconut milk, bring to a boil and simmer 5 minutes on medium.",
+        "Add the pork cube and squash and cook 5 minutes.",
+        "Add the string beans and cook 5–8 minutes on medium.",
+        "Season with pepper and fish sauce; serve with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/ginataang-kalabasa-at-sitaw/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 9,
+      "name": "Chicken Adobo",
+      "description": "Chicken marinated in soy sauce and garlic, then braised with vinegar, bay leaves and peppercorns until tender.",
+      "servings": 4,
+      "ingredients": ["2 lbs chicken, cut into serving pieces", "3 dried bay leaves", "4 tablespoons soy sauce", "4 1/2 tablespoons white vinegar", "10 cloves garlic, crushed", "1 1/2 cups water", "4 tablespoons cooking oil", "1 teaspoon sugar", "1 teaspoon whole peppercorns", "Salt to taste"],
+      "steps": [
+        "Marinate the chicken in soy sauce and half the garlic for at least 1 hour; separate the chicken from the marinade.",
+        "Pan-fry the chicken about 2 minutes per side; set aside.",
+        "In the same pot, brown the remaining garlic.",
+        "Return the chicken and add the marinade, peppercorns, bay leaves and water; bring to a boil.",
+        "Cover and simmer about 30 minutes until tender.",
+        "Add the vinegar, let it boil 1 minute before stirring, then simmer uncovered about 15 minutes.",
+        "Season with sugar and salt; serve hot with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-chicken-adobo-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 10,
+      "name": "Crispy Pata",
+      "description": "Whole pork leg boiled until tender, then deep-fried until the skin is crunchy; served with a soy-vinegar dip.",
+      "servings": null,
+      "ingredients": ["1 piece whole pig leg, cleaned", "6 pieces dried bay leaves", "2 tablespoons whole peppercorn", "4 pieces star anise (optional)", "6 teaspoons salt", "2 teaspoons ground black pepper", "2 teaspoons garlic powder", "12 cups water", "6 cups cooking oil"],
+      "steps": [
+        "Boil the water in a large pot.",
+        "Add the bay leaves, peppercorns, star anise and 4 teaspoons of the salt.",
+        "Simmer the pork leg 45–60 minutes until tender.",
+        "Remove and let it cool.",
+        "Rub with garlic powder, pepper and the remaining salt; rest 15 minutes.",
+        "Heat the oil in a large pot, ideally one with a lid.",
+        "Fry over medium heat until one side is crisp, then carefully turn and crisp the other side.",
+        "Drain and serve with atchara and a soy sauce–vinegar dip."
+      ],
+      "source_url": "https://panlasangpinoy.com/crispy-pata-pulutan-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 11,
+      "name": "Bulalo",
+      "description": "Clear beef shank and bone-marrow soup with corn, cabbage and pechay.",
+      "servings": 4,
+      "ingredients": ["2 lbs beef shank", "1/2 cabbage, leaves separated", "1 bundle bok choy (pechay)", "2 corn cobs, each cut into 3", "2 tablespoons whole peppercorns", "1/2 cup green onions, cut into 1 1/2-inch pieces", "1 onion", "34 oz (about 1 liter) water", "Fish sauce to taste (optional)"],
+      "steps": [
+        "Boil the water in a large pot.",
+        "Add the beef shank, onion and peppercorns; simmer about 1 1/2 hours (or ~30 minutes in a pressure cooker) until tender.",
+        "Add the corn and simmer 10 minutes.",
+        "Add fish sauce, cabbage, bok choy and green onions.",
+        "Serve hot."
+      ],
+      "source_url": "https://panlasangpinoy.com/bulalo-stewed-beef-shank/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 12,
+      "name": "Bicol Express",
+      "description": "Spicy pork belly stew cooked in coconut milk and cream with shrimp paste and chilies.",
+      "servings": 6,
+      "ingredients": ["2 lbs pork belly, sliced into strips", "2 cups coconut milk", "2 cups coconut cream", "1/4 cup shrimp paste (bagoong alamang) or salted krill", "5 cloves garlic, crushed", "5 Thai chili peppers, chopped", "2 thumbs ginger, minced", "1 onion, chopped", "2 Serrano peppers, sliced", "1 cup water (optional)", "8 g Maggi Magic Sarap"],
+      "steps": [
+        "Put the pork, ginger, garlic, onion, chilies, bagoong and coconut milk in a pan; mix, cover and bring to a boil.",
+        "Lower the heat and simmer, covered, about 50 minutes, adding water if needed.",
+        "Stir in the coconut cream and more bagoong to taste, season with Magic Sarap, and cook on low until the sauce thickens.",
+        "Serve with warm rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/bicol-express/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 13,
+      "name": "Pinoy Fried Chicken",
+      "description": "Unbreaded Filipino-style fried chicken flavored with lemon, garlic and salt.",
+      "servings": 4,
+      "ingredients": ["2 lbs chicken leg quarters", "1 lemon", "1 teaspoon minced garlic", "2 teaspoons salt", "1/2 teaspoon ground black pepper", "1 cup cooking oil"],
+      "steps": [
+        "Squeeze the lemon over the chicken, coat well and leave 30 minutes.",
+        "Mix salt, pepper and garlic, rub over the chicken and refrigerate 1 hour.",
+        "Heat the oil in a frying pan.",
+        "Fry each side about 15 minutes over medium heat until the skin is crisp.",
+        "Drain on paper towels.",
+        "Serve with banana ketchup."
+      ],
+      "source_url": "https://panlasangpinoy.com/pinoy-fried-chicken/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 14,
+      "name": "Tinolang Manok",
+      "description": "Chicken soup with green papaya and malunggay in a gingery broth.",
+      "servings": 6,
+      "ingredients": ["3 lbs chicken, cut into serving pieces", "2 green papaya, cut into wedges", "1 1/2 cups malunggay leaves", "1 cup hot pepper leaves", "5 cloves garlic, crushed and minced", "1 onion, chopped", "3 thumbs ginger, cut into thin strips", "2 Maggi Magic Chicken Cubes", "1 quart rice wash", "1 quart water, as needed", "2 tablespoons fish sauce", "Ground black pepper to taste (optional)", "3 tablespoons cooking oil"],
+      "steps": [
+        "Sauté the garlic, onion and ginger in oil until the onion softens.",
+        "Add the chicken and sear about 2 minutes until lightly browned.",
+        "Stir in the fish sauce.",
+        "Pour in the rice wash, boil, then simmer 10 minutes.",
+        "Add water as needed and return to a boil.",
+        "Add the papaya and simmer 15–20 minutes until tender.",
+        "Stir in the chicken cubes and pepper. Turn off the heat, add the malunggay and hot pepper leaves, and cover 2 minutes to wilt.",
+        "Serve hot."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-chicken-tinola-recipe/",
+      "closest_match": false,
+      "notes": "Titled 'Chicken Tinola' on the site (same dish)."
+    },
+    {
+      "id": 15,
+      "name": "Dinuguan",
+      "description": "Savory pork stew in pork blood and vinegar, finished with long green peppers.",
+      "servings": 6,
+      "ingredients": ["1 lb pork shoulder, diced", "20 oz pork blood", "1/2 lb pork ears, boiled and sliced", "1 cup white vinegar", "3 cups beef broth", "3 dried bay leaves", "1 bunch lemongrass", "3 long green peppers", "1 onion, chopped", "5 cloves garlic", "2 teaspoons sugar", "3 tablespoons cooking oil", "Salt and ground black pepper to taste"],
+      "steps": [
+        "Sauté the garlic and onion in oil.",
+        "Add the pork shoulder and cook 2–3 minutes.",
+        "Add the pork ears and cook 2 minutes.",
+        "Pour in the vinegar, cover and bring to a boil, then stir.",
+        "Add the beef broth and boil.",
+        "Add the bay leaves and lemongrass; cover and simmer on low about 50 minutes until tender, adding water if needed.",
+        "Stir in the pork blood, bring to a boil and simmer 12 minutes.",
+        "Add the green peppers and cook 3 minutes.",
+        "Season with sugar, salt and pepper; serve hot."
+      ],
+      "source_url": "https://panlasangpinoy.com/pork-dinuguan-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 16,
+      "name": "Ginisang Munggo",
+      "description": "Mung bean stew sautéed with pork, tomato and greens, topped with chicharon.",
+      "servings": 6,
+      "ingredients": ["1 1/2 cups mung beans", "1 tablespoon garlic", "1/2 lb pork, thinly sliced", "2 cups spinach (or alugbati)", "1 tomato, chopped", "1 onion, chopped", "8 pieces shrimp (optional)", "2 tablespoons fish sauce", "24 oz water for boiling", "1 Knorr beef cube", "1/2 cup crushed pork rind (chicharon)", "1/4 teaspoon ground black pepper"],
+      "steps": [
+        "Boil the water, add the mung beans and simmer 35–50 minutes until soft.",
+        "In another pan, sauté the garlic, onion and tomato.",
+        "Add the pork and cook about 5 minutes.",
+        "Add the beef cube and fish sauce; simmer about 10 minutes until the pork is tender.",
+        "Add the shrimp and cook 2 minutes.",
+        "Stir in the cooked mung beans and simmer 10 minutes.",
+        "Mix in the spinach and chicharon.",
+        "Season with pepper and serve hot."
+      ],
+      "source_url": "https://panlasangpinoy.com/ginisang-munggo-sauteed-mung-beans/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 17,
+      "name": "Laing",
+      "description": "Bicolano dish of dried taro leaves slow-cooked in coconut milk with pork, shrimp paste and chilies.",
+      "servings": 8,
+      "ingredients": ["3.5 oz dried taro leaves", "6 cups coconut milk", "2 cups coconut cream", "1/2 cup shrimp paste (bagoong or balaw)", "1/2 lb pork shoulder, thinly sliced", "5 to 7 red chilies", "1 onion, sliced", "1/2 cup sliced ginger", "8 cloves garlic, crushed"],
+      "steps": [
+        "Combine the coconut milk, pork, shrimp paste, ginger, onion and garlic in a pot and bring to a boil.",
+        "Stir, cover and simmer 15–20 minutes, stirring now and then so it doesn't stick.",
+        "Add the taro leaves without stirring and let them absorb the liquid for 20–30 minutes, pressing them down gently if needed.",
+        "Stir and cook about 10 minutes more.",
+        "Add the coconut cream and chilies, stir, and cook 10–12 minutes.",
+        "Serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/laing-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 18,
+      "name": "Pork Humba",
+      "description": "Sweet-savory braised pork belly from the Visayas with pineapple juice, black beans and banana blossoms.",
+      "servings": null,
+      "ingredients": ["2 lbs pork belly", "1 cup pineapple juice", "1 large onion, diced", "5 cloves garlic, minced", "2 tablespoons salted black beans", "2 tablespoons soy sauce", "2 tablespoons vinegar", "2 1/2 tablespoons brown sugar", "1/2 cup dried banana blossoms", "2 pieces dried bay leaves", "1 teaspoon whole peppercorns"],
+      "steps": [
+        "Brown the pork belly in a hot pot.",
+        "Add the onion and garlic and cook until soft.",
+        "Stir in the soy sauce, peppercorns and bay leaves.",
+        "Pour in the pineapple juice, boil, then simmer until the pork is tender, adding water as needed.",
+        "Add the vinegar, return to a boil and simmer 3 minutes.",
+        "Stir in the black beans and brown sugar; simmer 5 minutes.",
+        "Add the banana blossoms and simmer 5–8 minutes.",
+        "Serve with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-food-pork-humba-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 19,
+      "name": "Nilagang Baka",
+      "description": "Mild boiled beef soup with potatoes, saba bananas, cabbage and pechay.",
+      "servings": 6,
+      "ingredients": ["2 lbs beef sirloin, cubed", "2 bunches baby bok choy (pechay)", "1 cabbage", "6 saba bananas, halved", "4 baking potatoes, quartered", "1 white onion, halved", "4 celery stalks, chopped", "1 star anise (optional)", "4 cups beef broth", "4 cups water", "Salt and pepper to taste"],
+      "steps": [
+        "Boil the water and beef broth in a large pot.",
+        "Add the onion, star anise and celery; cover and simmer on medium 20 minutes, then remove these aromatics.",
+        "Add the beef and simmer 60–90 minutes until tender, topping up water as needed.",
+        "Add the bananas and potatoes and cook 10 minutes.",
+        "Add the bok choy and cabbage and season with salt and pepper.",
+        "Cover, turn off the heat and let stand 2–5 minutes.",
+        "Serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/nilagang-baka-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 20,
+      "name": "Paksiw na Bangus",
+      "description": "Milkfish poached in vinegar with ginger, garlic and vegetables.",
+      "servings": null,
+      "ingredients": ["1 1/2 lbs milkfish, cleaned and sliced crosswise", "3 thumbs ginger, crushed", "5 cloves garlic, crushed", "1/2 cup white vinegar", "1 cup water", "1 piece onion, sliced", "1 piece Chinese eggplant, chopped", "5 pieces okra", "2 pieces long green pepper", "1 teaspoon whole peppercorns", "Salt to taste"],
+      "steps": [
+        "Line the pot with the ginger, garlic, okra, onion, green pepper, peppercorns and eggplant.",
+        "Lay the fish on top.",
+        "Add the water and vinegar, bring to a boil, then cover and simmer on low-medium about 15 minutes.",
+        "Season with salt.",
+        "Serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/paksiw-na-bangus-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 21,
+      "name": "Sinigang na Hipon",
+      "description": "Shrimp and vegetables in a sour tamarind broth.",
+      "servings": 4,
+      "ingredients": ["1 lb shrimp, cleaned", "44 g Knorr Sinigang sa Sampaloc Mix", "1 bunch kangkong, stalks and leaves separated", "15 pieces snake beans, cut into 2-inch lengths", "5 pieces okra", "1 Chinese eggplant, sliced", "1 cup daikon radish, sliced", "1 tomato, sliced", "3 long green peppers", "1 onion, sliced", "2 quarts water", "Fish sauce and ground black pepper to taste"],
+      "steps": [
+        "Boil the water with the onion, tomato and radish, covered, for 8 minutes.",
+        "Add the shrimp and cook 1 minute.",
+        "Dissolve the sinigang mix in the broth, cover and cook 3 minutes.",
+        "Add the green peppers, snake beans, okra and eggplant; cook 5 minutes.",
+        "Add the kangkong stalks and season with fish sauce and pepper.",
+        "Add the kangkong leaves and cook 1 minute.",
+        "Serve warm with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-food-sour-shrimp-soup-sinigang-na-hipon-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 22,
+      "name": "Pork Giniling",
+      "description": "Ground pork simmered in tomato sauce with diced potatoes and carrots.",
+      "servings": 6,
+      "ingredients": ["1 1/2 lbs ground pork", "1 1/2 cups potatoes, diced", "1 cup carrots, diced", "8 oz tomato sauce", "6 cloves garlic, crushed", "1 medium onion, minced", "1 teaspoon granulated sugar", "1 pork bouillon cube", "4 hard-boiled eggs, peeled (optional)", "3 tablespoons cooking oil", "1 cup water", "Salt and ground black pepper to taste"],
+      "steps": [
+        "Cook the garlic in oil over medium heat until light golden, then add the onion and soften.",
+        "Add the pork and cook about 5 minutes, breaking it up as it browns.",
+        "Add the bouillon cube, tomato sauce and water; boil, then simmer 20 minutes.",
+        "Add the potatoes and carrots and simmer 10–12 minutes until tender.",
+        "Stir in the sugar, season with salt and pepper, add the eggs, and turn off the heat.",
+        "Serve warm with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/ground-pork-giniling-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 23,
+      "name": "Filipino Spaghetti",
+      "description": "Sweet-style Filipino spaghetti with ground pork, luncheon meat, hotdogs and cheese.",
+      "servings": 6,
+      "ingredients": ["2 lbs spaghetti noodles", "1 lb ground pork", "6 oz luncheon meat, minced", "4 hotdogs or beef franks", "35 oz Filipino-style spaghetti sauce", "1 cup beef broth", "1/2 cup shredded cheddar cheese", "1 medium onion, minced", "1 teaspoon minced garlic", "3 tablespoons cooking oil", "Salt and pepper to taste"],
+      "steps": [
+        "Cook the spaghetti following the package directions; drain.",
+        "Sauté the onion and garlic in oil until soft, then add the ground pork and brown it.",
+        "Add the luncheon meat and hotdogs and cook 2–3 minutes.",
+        "Pour in the spaghetti sauce and broth, bring to a boil, then cover and simmer 30 minutes; season.",
+        "Spoon the sauce over the noodles, top with cheddar and serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-style-spaghetti/",
+      "closest_match": false,
+      "notes": "The author says 1 to 1 1/2 lbs of spaghetti balances better with this much sauce."
+    },
+    {
+      "id": 24,
+      "name": "Binagoongang Baboy",
+      "description": "Pork stewed with shrimp paste and tomatoes, served with fried eggplant.",
+      "servings": null,
+      "ingredients": ["1 1/2 lbs pork shoulder, cubed", "1/4 cup cooked shrimp paste", "2 medium plum tomatoes, diced", "1 large yellow onion, diced", "1 teaspoon minced garlic", "2 1/2 cups beef broth", "1 Chinese eggplant, sliced", "1/4 teaspoon ground black pepper", "3 tablespoons cooking oil"],
+      "steps": [
+        "Heat the oil in a pot.",
+        "Fry the eggplant slices about 3 minutes per side; set aside.",
+        "In the same pot, cook the garlic, tomatoes and onion about 5 minutes until soft.",
+        "Add the pork and cook until lightly browned.",
+        "Add the broth, boil, then cover and simmer 45–60 minutes until tender.",
+        "Stir in the shrimp paste and cook on low-medium 3–5 minutes, keeping some sauce (add up to 1 cup broth if it dries out).",
+        "Add the fried eggplant and serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/binagoongang-baboy/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 25,
+      "name": "Pork Sisig",
+      "description": "Boiled and grilled pig ears, snout and belly, chopped fine and tossed with onion and a tangy creamy dressing.",
+      "servings": 5,
+      "ingredients": ["1 lb pig ears", "1 lb pig snout", "1 lb pork belly", "2 onions, minced", "4 thumbs ginger, crushed", "3 bay leaves", "2 teaspoons salt", "1 quart water", "Dressing: 1/2 cup Lady's Choice mayonnaise", "Dressing: 2 tablespoons sukang iloco (cane vinegar)", "Dressing: 1/4 teaspoon ground black pepper", "Dressing: 1 teaspoon salt", "Dressing: 1 teaspoon sugar", "Dressing: 1/4 cup liver spread", "Dressing: 2 limes (or calamansi)", "Dressing: 1 tablespoon Knorr Liquid Seasoning"],
+      "steps": [
+        "Boil the ears, snout and pork belly with ginger, bay leaves, salt and water for about 1 hour; drain.",
+        "Grill the pork about 5 minutes per side, then cool.",
+        "Whisk the dressing ingredients together.",
+        "Chop the grilled pork finely and toss with the minced onion and dressing.",
+        "Serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/pork-sisig/",
+      "closest_match": false,
+      "notes": "Needs a grill (gas or charcoal)."
+    },
+    {
+      "id": 26,
+      "name": "Chopsuey",
+      "description": "Stir-fried mixed vegetables with pork, chicken, shrimp and quail eggs in a light soy-oyster sauce.",
+      "servings": 4,
+      "ingredients": ["7 shrimp, cleaned and deveined", "3 oz pork, sliced", "3 oz boneless chicken breast, sliced", "1 1/2 cups cauliflower florets", "1 carrot, sliced thin", "15 snow peas", "8 baby corn, halved", "1 red bell pepper, cut into squares", "1 green bell pepper, cut into squares", "1 1/2 cups cabbage, chopped", "12 quail eggs, boiled and peeled", "1 yellow onion, sliced", "4 garlic cloves, crushed", "1/4 cup soy sauce", "1 1/2 tablespoons oyster sauce", "3/4 cup water", "1 tablespoon cornstarch diluted in 1/2 cup water", "1/4 teaspoon ground black pepper", "3 tablespoons cooking oil"],
+      "steps": [
+        "Fry the shrimp in oil about 1 minute per side; set aside.",
+        "Sauté the onion, then the garlic until fragrant.",
+        "Stir-fry the pork and chicken until lightly browned.",
+        "Add the soy and oyster sauces, then the water; boil, cover and simmer 10 minutes.",
+        "Add the cauliflower and baby corn; cook 2 minutes.",
+        "Add the carrot, bell peppers, snow peas and cabbage; cover and cook 3–4 minutes.",
+        "Return the shrimp and add the pepper.",
+        "Add the quail eggs and cornstarch slurry and toss until the sauce thickens.",
+        "Serve hot with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/chop-suey/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 27,
+      "name": "Chicken Sopas",
+      "description": "Creamy chicken and elbow macaroni soup with milk and vegetables.",
+      "servings": null,
+      "ingredients": ["3 tablespoons butter", "1 medium onion, diced", "1 lb boneless skinless chicken breast, diced", "32 oz chicken broth (about 4 cups)", "2 cups elbow macaroni", "3/4 cup celery, chopped", "3/4 cup carrots, diced", "3/4 cup cabbage, shredded", "3/4 cup fresh or evaporated milk", "1 cup water", "Salt and ground black pepper to taste"],
+      "steps": [
+        "Melt the butter and soften the onion.",
+        "Add the chicken, cook 3–5 minutes and season with salt and pepper.",
+        "Add the broth and bring to a boil.",
+        "Add the water and milk, return to a boil, then simmer 15–20 minutes.",
+        "Add the macaroni and cook about 8 minutes.",
+        "Add the carrots and celery and simmer 3 minutes.",
+        "Add the cabbage and cook 2 minutes.",
+        "Turn off the heat and serve hot."
+      ],
+      "source_url": "https://panlasangpinoy.com/chicken-sopas-soup-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 28,
+      "name": "Chicken Afritada",
+      "description": "Mild tomato-based chicken stew with potatoes, carrots, hotdogs and green peas.",
+      "servings": 4,
+      "ingredients": ["1 1/2 lbs chicken, cut into serving pieces", "2 potatoes, cubed", "1 carrot, sliced", "8 oz tomato sauce", "3 hotdogs, sliced", "1/2 cup green peas", "3 bay leaves", "1 red onion, chopped", "2 teaspoons garlic, minced", "3 cups chicken broth", "1/2 teaspoon sugar", "3 tablespoons cooking oil", "Salt and ground black pepper to taste"],
+      "steps": [
+        "Sauté the onion and garlic in oil until the onion softens.",
+        "Add the chicken and sear about 30 seconds per side.",
+        "Add the tomato sauce and broth, cover and bring to a boil.",
+        "Add the bay leaves, cover and simmer on medium 30 minutes.",
+        "Add the hotdogs and carrot; cook 3 minutes.",
+        "Add the potatoes, cover and cook 8 minutes.",
+        "Stir in the green peas and cook 2 minutes.",
+        "Season with salt and pepper and serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/chicken-afritada-recipe/",
+      "closest_match": false,
+      "notes": "Sugar is listed in the ingredients; add it with the seasoning."
+    },
+    {
+      "id": 29,
+      "name": "Chicken Curry",
+      "description": "Mild, creamy Filipino-style chicken curry with potatoes, bell pepper and green chilies.",
+      "servings": 4,
+      "ingredients": ["2 1/2 lbs chicken, cut into serving pieces", "1 pack (45 g) Knorr Ginataang Gulay Mix", "2 baking potatoes, cubed", "2 red bell peppers, sliced into squares", "3/4 cup chopped celery", "2 red onions, chopped", "3 cloves garlic, chopped", "1 1/2 tablespoons curry powder", "3 long green chili peppers", "4 tablespoons cooking oil", "2 cups water", "1 1/2 teaspoons fish sauce", "1/4 teaspoon ground black pepper"],
+      "steps": [
+        "Pan-fry the chicken until lightly browned on both sides; set aside.",
+        "Dissolve the ginataang gulay mix in the water.",
+        "In the same pot, sauté the onion and garlic, then the celery until soft.",
+        "Pour in the coconut mixture and bring to a boil.",
+        "Stir in the curry powder until blended.",
+        "Return the chicken, cover and simmer on medium 30–35 minutes until tender.",
+        "Add the potatoes, bell pepper and whole chilies; cover and cook 5–8 minutes.",
+        "Season with fish sauce and pepper and serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-style-chicken-curry-knr-mm/",
+      "closest_match": false,
+      "notes": "This version uses a coconut-milk powder mix (Knorr Ginataang Gulay) instead of canned coconut milk."
+    },
+    {
+      "id": 30,
+      "name": "Arroz Caldo",
+      "description": "Thick chicken and rice porridge with ginger, topped with boiled egg, fried garlic and scallions.",
+      "servings": 6,
+      "ingredients": ["2 lbs chicken, cut into serving pieces", "3/4 cup jasmine rice", "3/4 cup sweet (glutinous) rice", "2 Maggi Magic Chicken Cubes", "34 oz water", "8 cloves garlic, chopped", "3 onions, chopped", "8 eggs, hard-boiled", "1 cup green onions, chopped", "3 thumbs ginger, julienned", "1 tablespoon safflower (kasubha)", "1 teaspoon turmeric powder", "Fish sauce and ground black pepper to taste", "5 tablespoons cooking oil"],
+      "steps": [
+        "Fry the garlic in oil until golden; set aside for topping.",
+        "Sauté the onion in the remaining oil, add the ginger and cook 1 minute.",
+        "Brown the chicken, then add 2 tablespoons fish sauce.",
+        "Add both kinds of rice and stir for 30 seconds.",
+        "Pour in the water and bring to a boil.",
+        "Add the chicken cubes, lower the heat and simmer, stirring occasionally, until the rice breaks down and thickens.",
+        "Stir in the turmeric and safflower; season with pepper and fish sauce.",
+        "Top with eggs, fried garlic and green onions; serve with calamansi and fish sauce."
+      ],
+      "source_url": "https://panlasangpinoy.com/arroz-caldo/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 31,
+      "name": "Chicken Inasal",
+      "description": "Bacolod-style grilled chicken marinated in calamansi, vinegar and lemongrass, basted with chicken oil.",
+      "servings": 4,
+      "ingredients": ["1 whole chicken, quartered", "1/2 cup chicken oil", "3 tablespoons margarine, melted (optional)", "Marinade: 1 tablespoon garlic paste", "Marinade: 1 tablespoon ginger paste", "Marinade: 1 tablespoon lemongrass paste", "Marinade: 3 tablespoons calamansi", "Marinade: 3 tablespoons vinegar", "Marinade: 1/2 teaspoon ground black pepper", "Marinade: 1/4 teaspoon salt", "Marinade: 1 cup lemon lime soda", "Brine (optional): 4 cups water", "Brine (optional): 5 cups ice cubes", "Brine (optional): 1/4 cup salt", "Brine (optional): 1 tablespoon sugar", "Brine (optional): 5 dried bay leaves"],
+      "steps": [
+        "Optional brine: boil the brine ingredients until the sugar dissolves, then cool with the ice.",
+        "Soak the chicken in the brine for 90 minutes; drain and pat dry.",
+        "Mix the marinade, coat the chicken and refrigerate 3 hours.",
+        "Grill until the chicken reaches 165°F, basting with marinade at first and finishing with chicken oil and melted margarine.",
+        "Rest 5 minutes; serve with rice, atchara and sinamak."
+      ],
+      "source_url": "https://panlasangpinoy.com/grilled-chicken-inasal-recipe/",
+      "closest_match": false,
+      "notes": "Needs a grill."
+    },
+    {
+      "id": 32,
+      "name": "Sinigang na Baboy",
+      "description": "Pork belly and vegetables in a sour broth made from fresh young tamarind.",
+      "servings": 4,
+      "ingredients": ["2 lbs pork belly", "1 lb young tamarind", "1 bunch water spinach (kangkong), chopped", "8 pieces string beans, cut into 2-inch pieces", "2 pieces Chinese eggplant, sliced", "1 piece daikon radish (optional)", "8 pieces okra", "2 pieces tomatoes, cut into wedges", "2 pieces long green pepper", "1 piece onion, cut into wedges", "2 quarts water", "Fish sauce and ground black pepper to taste"],
+      "steps": [
+        "Boil the tamarind in the water for 40 minutes; strain, squeezing the pulp to get all the juice.",
+        "Bring the tamarind broth back to a boil with the onion, pork and half the tomatoes.",
+        "Skim off the scum, add 1 tablespoon fish sauce, cover and simmer about 1 hour.",
+        "Add the radish and eggplant; cook 5 minutes.",
+        "Add the green pepper, string beans, remaining tomatoes and okra; cook 3 minutes.",
+        "Add the kangkong stalks, season with fish sauce and pepper, and cook 2 minutes.",
+        "Add the kangkong leaves, cover, turn off the heat and let stand 3 minutes."
+      ],
+      "source_url": "https://panlasangpinoy.com/pork-sinigang-na-baboy-recipe/",
+      "closest_match": false,
+      "notes": "Uses fresh tamarind; a sinigang mix can stand in for it."
+    },
+    {
+      "id": 33,
+      "name": "Beef Mechado",
+      "description": "Beef chuck stewed in tomato sauce and soy sauce with potatoes.",
+      "servings": 6,
+      "ingredients": ["3 cloves garlic, crushed", "1 large onion, sliced", "2 lbs beef chuck, cubed", "8 oz tomato sauce", "1 cup water", "3 tablespoons cooking oil", "1 slice lemon with rind", "1 large potato, sliced", "1/4 cup soy sauce", "1/2 teaspoon ground black pepper", "2 bay leaves (laurel)", "Salt to taste"],
+      "steps": [
+        "Sauté the garlic and onion in oil.",
+        "Add the beef and cook about 3 minutes until lightly browned.",
+        "Add the tomato sauce and water; simmer 60–120 minutes until tender, adding water as needed.",
+        "Add the soy sauce, pepper, lemon rind, bay leaves and salt; simmer until the excess liquid cooks off.",
+        "Add the potatoes and cook until soft.",
+        "Serve hot with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-pinoy-food-tomato-sauce-beef-mechado-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 34,
+      "name": "Kare-Kare",
+      "description": "Oxtail and vegetables in a thick peanut sauce, served with bagoong alamang.",
+      "servings": 6,
+      "ingredients": ["3 lbs oxtail, cut into 2-inch pieces (or tripe/beef)", "1 small banana blossom, sliced", "1 bundle pechay or bok choy", "1 bundle string beans, cut into 2-inch pieces", "4 Chinese eggplants, sliced", "1 cup ground peanuts", "1/2 cup peanut butter", "1/2 cup shrimp paste (bagoong alamang), for serving", "34 fl oz water", "1/2 cup annatto seeds", "1 cup warm water (for soaking annatto)", "1/2 cup toasted ground rice", "1 tablespoon garlic, minced", "1 onion, chopped", "Cooking oil, for sautéing", "Salt and ground black pepper to taste"],
+      "steps": [
+        "Boil the water, add the oxtail and onion, and simmer 2 1/2–3 hours until tender, skimming and adding hot water as needed (about 35 minutes in a pressure cooker).",
+        "Soak the annatto seeds in warm water 10–12 minutes; strain and discard the seeds.",
+        "Stir the annatto water, ground peanuts and peanut butter into the pot; simmer 5–7 minutes.",
+        "Add the toasted ground rice and cook about 5 minutes until thick.",
+        "In another pan, sauté the garlic, then cook the banana blossom, eggplant and string beans about 5 minutes.",
+        "Transfer the vegetables to the pot, add the pechay and cook 1 minute more.",
+        "Season and serve with rice and bagoong alamang."
+      ],
+      "source_url": "https://panlasangpinoy.com/kare-kare-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 35,
+      "name": "Escabeche",
+      "description": "Crispy fried fish topped with a sweet-sour banana ketchup and vinegar sauce with julienned vegetables.",
+      "servings": 4,
+      "ingredients": ["2 lbs fish (tilapia, red snapper or pompano)", "3/4 cup cooking oil (for frying)", "8 grams Maggi Magic Sarap", "Sauce: 1 onion, thinly sliced", "Sauce: 3 cloves garlic, chopped", "Sauce: 2 thumbs ginger, julienned", "Sauce: 1 red bell pepper, julienned", "Sauce: 1 green bell pepper, julienned", "Sauce: 1 carrot, julienned", "Sauce: 3 tablespoons white vinegar", "Sauce: 4 tablespoons banana ketchup", "Sauce: 3 tablespoons white sugar", "Sauce: 1 cup water", "Sauce: 1 tablespoon cornstarch + 2 tablespoons water", "Sauce: 2 tablespoons cooking oil", "Salt and ground black pepper to taste"],
+      "steps": [
+        "Rub Magic Sarap over the fish, inside and out, and let it rest 5 minutes.",
+        "Fry in the 3/4 cup oil over medium-high heat until golden and crisp; place on a serving plate.",
+        "In another pan, sauté the garlic, ginger and onion in 2 tablespoons oil until soft.",
+        "Add the banana ketchup, vinegar, sugar and water; bring to a boil.",
+        "Add the bell peppers and carrot; cook 3 minutes.",
+        "Season with salt and pepper.",
+        "Stir in the cornstarch slurry until thickened.",
+        "Pour the sauce over the fish, heat 1 minute and serve with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-style-escabeche/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 36,
+      "name": "Pancit Canton",
+      "description": "Stir-fried flour stick noodles with pork, shrimp, Chinese sausage and vegetables in soy and oyster sauce.",
+      "servings": 6,
+      "ingredients": ["250 g flour stick noodles", "4 oz pork, thinly sliced", "1 Chinese sausage, sliced", "8 shrimp, shelled", "10 snap peas", "3/4 cup carrot, julienned", "1 small cabbage, chopped", "1/2 cup flat-leaf parsley, chopped", "1 onion, sliced", "1 teaspoon garlic, minced", "3 tablespoons soy sauce", "1 tablespoon oyster sauce (optional)", "1 1/2 cups chicken broth", "3/4 cup water", "3 tablespoons cooking oil", "Salt and pepper to taste"],
+      "steps": [
+        "Blanch the snap peas, carrots and cabbage in boiling water for under a minute, then plunge into ice water and drain.",
+        "Sauté the onion and garlic in oil until fragrant.",
+        "Add the pork and sausage and brown lightly.",
+        "Stir in the soy and oyster sauces.",
+        "Add the broth and water, season, and simmer until the pork is tender.",
+        "Add the shrimp and parsley; cook until the shrimp turn pink.",
+        "Add the noodles and toss until they soak up the liquid.",
+        "Return the vegetables, toss 1–2 minutes and serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/pancit-canton-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 37,
+      "name": "Pinakbet",
+      "description": "Ilocano vegetable stew of bitter melon, eggplant, okra and string beans seasoned with fish bagoong and topped with crispy pork.",
+      "servings": null,
+      "ingredients": ["4 pieces round eggplant, halved", "2 pieces small bitter melon (ampalaya), quartered", "1/2 bundle string beans, cut into 2-inch lengths", "1 piece sweet potato (kamote), quartered", "8 pieces okra", "1 piece tomato, cubed", "1 piece onion, cubed", "1 1/2 cups water", "1 lb bagnet (crispy pork belly)", "1/4 cup anchovy sauce (bagoong isda)"],
+      "steps": [
+        "Bring the water to a boil in a large pan.",
+        "Stir in the anchovy sauce and return to a boil.",
+        "Add the sweet potato first, then the okra, bitter melon, eggplant, string beans, tomato and onion; simmer 15 minutes.",
+        "Add the bagnet (or lechon kawali) and simmer 5 minutes more.",
+        "Serve hot."
+      ],
+      "source_url": "https://panlasangpinoy.com/pakbet/",
+      "closest_match": false,
+      "notes": "This is the Ilocano version (the site also has a Tagalog version with shrimp paste)."
+    },
+    {
+      "id": 38,
+      "name": "Pancit Bihon",
+      "description": "Thin rice noodles stir-fried with pork, chicken and vegetables in a soy-seasoned broth.",
+      "servings": 8,
+      "ingredients": ["1 lb pancit bihon rice noodles", "1/2 lb pork, thinly sliced", "1/2 lb cooked chicken, deboned and thinly sliced", "1/8 lb snow peas, trimmed", "1 cup carrot, cut into thin strips", "1/2 small cabbage, chopped", "1 cup celery leaves, finely chopped", "1 onion, chopped", "1/2 tablespoon garlic, minced", "2 teaspoons chicken powder", "5 tablespoons soy sauce", "3 to 4 cups water", "3 tablespoons cooking oil"],
+      "steps": [
+        "Soak the noodles in water about 10 minutes; drain.",
+        "Sauté the garlic and onion in oil in a large wok until soft.",
+        "Add the pork and cook until light to medium brown.",
+        "Add the chicken and sauté 2 minutes.",
+        "Add the chicken powder and water; simmer 15 minutes.",
+        "Add the carrots, snow peas, cabbage and celery leaves and simmer until just tender.",
+        "Lift out the meat and vegetables, leaving the broth.",
+        "Stir the soy sauce into the broth.",
+        "Add the noodles and toss until tender and the liquid is absorbed.",
+        "Return the meat and vegetables, toss 1–2 minutes and serve hot."
+      ],
+      "source_url": "https://panlasangpinoy.com/pancit-guisado/",
+      "closest_match": false,
+      "notes": "Titled 'Pancit Bihon Guisado' on the site."
+    },
+    {
+      "id": 39,
+      "name": "Pork Menudo",
+      "description": "Tomato-based pork stew with liver, hotdogs, potatoes and carrots.",
+      "servings": null,
+      "ingredients": ["2 lbs pork", "1/4 lb pig liver", "1 cup diced potatoes", "1 carrot, cubed", "1/2 cup soy sauce", "1/2 lemon", "1 onion, chopped", "3 cloves garlic, minced", "1 teaspoon sugar", "3/4 cup tomato sauce", "1 cup water", "4 hotdogs, sliced diagonally", "2 tablespoons cooking oil", "2 to 3 dried bay leaves", "Salt and pepper to taste"],
+      "steps": [
+        "Marinate the pork in soy sauce and lemon juice about 30 minutes.",
+        "Sauté the garlic and onion in oil.",
+        "Add the pork and cook 5–7 minutes.",
+        "Add the tomato sauce, water and bay leaves; boil, then simmer 30 minutes to 1 hour, adding water as needed.",
+        "Add the liver and hotdogs and cook 5 minutes.",
+        "Add the potatoes, carrot, sugar, salt and pepper; cook 8–12 minutes.",
+        "Serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/pork-menudo/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 40,
+      "name": "Beef Kaldereta",
+      "description": "Beef braised in tomato sauce and thickened with liver spread, with potatoes, carrots, bell peppers and olives.",
+      "servings": 6,
+      "ingredients": ["2 lbs beef, cubed", "1/4 cup soy sauce", "3 cloves garlic, crushed and chopped", "1 onion, finely chopped", "1/4 cup cooking oil", "2 cups beef broth", "1 cup tomato sauce", "1/2 cup liver spread", "3 dried bay leaves", "2 cups potatoes, sliced", "2 cups carrots, sliced", "2/3 cup green olives", "1 red bell pepper, sliced", "1 green bell pepper, sliced", "1 teaspoon chili flakes", "Salt and ground black pepper to taste"],
+      "steps": [
+        "Marinate the beef in soy sauce for 30 minutes.",
+        "Sauté the garlic and onion in oil 1–2 minutes.",
+        "Add the beef and brown 3–5 minutes.",
+        "Add the tomato sauce, broth and bay leaves; boil, then cover and simmer until tender.",
+        "Add the carrots, potatoes and olives, then the liver spread and chili flakes; cook 8–10 minutes.",
+        "Add the bell peppers and cook about 3 minutes.",
+        "Season and serve hot with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/beef-kaldereta/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 41,
+      "name": "Lumpiang Shanghai",
+      "description": "Crispy Filipino spring rolls filled with seasoned ground pork, onion and carrot.",
+      "servings": 6,
+      "ingredients": ["50 pieces lumpia wrapper", "3 cups cooking oil", "1 1/2 lbs ground pork", "2 pieces onion, minced", "2 pieces carrots, minced", "1 1/2 teaspoons garlic powder", "1/2 teaspoon ground black pepper", "1/2 cup parsley, chopped", "1 1/2 teaspoons salt", "1 tablespoon sesame oil", "2 eggs"],
+      "steps": [
+        "Mix the ground pork, onion, carrot, garlic powder, parsley, sesame oil, salt, pepper and eggs by hand.",
+        "Fry a spoonful of the filling to taste it, then adjust the seasoning.",
+        "Put about 1 tablespoon of filling near the edge of a wrapper, fold in the sides and roll tightly.",
+        "Seal the edge with a little beaten egg and repeat until the filling is used up.",
+        "Heat the oil over medium heat and fry the rolls in batches for 3–4 minutes until golden and cooked inside.",
+        "Drain on a rack and serve hot with sweet and sour sauce or banana ketchup."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-lumpia-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 42,
+      "name": "Ginisang Repolyo",
+      "description": "Cheap and quick sautéed cabbage with pork, bell pepper and beef broth.",
+      "servings": 4,
+      "ingredients": ["1 head cabbage, chopped", "4 ounces pork, sliced", "1 onion, sliced", "1 red bell pepper, sliced", "4 cloves garlic, crushed and minced", "3 tablespoons cooking oil", "1 cup beef broth", "Salt and pepper to taste"],
+      "steps": [
+        "Heat the oil and sauté the garlic and onion until soft.",
+        "Add the pork and brown it for about 5 minutes.",
+        "Pour in half of the broth and simmer until it dries up.",
+        "Add the cabbage and cook 1–2 minutes so it stays crisp.",
+        "Add the bell pepper and cook 1 minute more.",
+        "Pour in the rest of the broth, season with salt and pepper and bring to a quick boil.",
+        "Serve warm."
+      ],
+      "source_url": "https://panlasangpinoy.com/ginisang-repolyo/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 43,
+      "name": "Tokwa't Baboy",
+      "description": "Fried tofu and boiled pork belly and ears served with a spicy soy-vinegar sauce.",
+      "servings": 6,
+      "ingredients": ["1 lb pig ears", "1 lb pork belly", "1 lb extra firm tofu", "1 tablespoon whole peppercorn", "1 piece onion, sliced", "3 Thai chili peppers, chopped", "2 stalks scallions, cut in 1/2 inch length", "5 cups water", "2 cups cooking oil", "1 1/2 cups white vinegar", "1/4 cup soy sauce", "1 1/2 teaspoons sugar", "1/2 teaspoon salt", "1/8 teaspoon ground black pepper"],
+      "steps": [
+        "Boil the water with salt and the whole peppercorns.",
+        "Add the pig ears and pork belly and simmer 30 minutes to 1 hour until tender.",
+        "Deep-fry the tofu in hot oil until golden and a bit crisp.",
+        "Cut the tofu into cubes and slice the pork into bite-sized pieces.",
+        "Mix the vinegar, soy sauce, sugar and salt, and warm it for 1 minute.",
+        "Stir the pepper, onion, scallions and chilies into the sauce.",
+        "Serve the pork and tofu with the sauce on the side."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-foodpork-fried-tofu-tokwat-baboy-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 44,
+      "name": "Beef with Broccoli",
+      "description": "Thin beef slices simmered in soy and oyster sauce with broccoli and carrots.",
+      "servings": 4,
+      "ingredients": ["1 1/2 lbs beef sirloin, thinly sliced", "1 beef cube", "1 cup broccoli florets", "2 carrots, sliced", "3 tablespoons soy sauce", "2 tablespoons oyster sauce", "1 teaspoon sesame oil", "2 teaspoons brown sugar", "2 tablespoons cornstarch", "1 1/2 cups water", "1 onion, chopped", "1 tablespoon garlic, minced", "3 tablespoons cooking oil (garlic-infused)", "2 teaspoons toasted sesame seeds", "Salt and ground black pepper to taste"],
+      "steps": [
+        "Sauté the onion and garlic in the oil until soft.",
+        "Add the beef and cook until light brown.",
+        "Stir in the soy sauce, oyster sauce and sesame oil.",
+        "Add the beef cube and water, cover and simmer on low for 25 minutes.",
+        "Add the brown sugar, carrots and broccoli, cover and cook 5 minutes more.",
+        "Stir in the cornstarch mixed with a little water and cook until the sauce thickens.",
+        "Season, top with sesame seeds and serve with rice."
+      ],
+      "source_url": "https://panlasangpinoy.com/beef-broccoli-recipe-with-carrots/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 45,
+      "name": "Ginataang Manok",
+      "description": "Chicken stewed in coconut milk with ginger, chilies, malunggay and chili leaves.",
+      "servings": 4,
+      "ingredients": ["2 lbs chicken, cut into serving pieces", "2 cups coconut milk", "2/3 cup water", "1 cup fresh malunggay leaves", "1 1/2 cups fresh hot pepper leaves", "2 tablespoons garlic, minced", "1 large onion, sliced", "2 tablespoons ginger, julienned", "4 pieces long green pepper", "4 pieces Thai chili pepper, chopped", "1 tablespoon fish sauce", "4 grams Magic Sarap", "2 tablespoons cooking oil", "Ground black pepper to taste"],
+      "steps": [
+        "Sauté the garlic, onion and ginger in oil until soft.",
+        "Add the chicken and brown it lightly.",
+        "Add the fish sauce and cook 1 minute.",
+        "Pour in the water, bring to a boil, then cover and simmer 15 minutes.",
+        "Add the coconut milk and simmer uncovered until the sauce is reduced by half.",
+        "Add the chilies, simmer 5 minutes and season with Magic Sarap.",
+        "Stir in the chili leaves, then the malunggay, for 1–2 minutes.",
+        "Season with pepper and serve hot."
+      ],
+      "source_url": "https://panlasangpinoy.com/filipino-food-chicken-stew-ginataang-manok-recipe/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 46,
+      "name": "Daing na Bangus",
+      "description": "Butterflied milkfish marinated overnight in vinegar and garlic, then fried until crisp.",
+      "servings": 2,
+      "ingredients": ["1 medium milkfish, cleaned and scales removed", "10 tablespoons white or cane vinegar", "1 teaspoon crushed peppercorn", "1 head garlic, crushed", "1/4 teaspoon cayenne pepper powder, optional", "1/2 teaspoon coarse sea salt", "1/2 cup cooking oil"],
+      "steps": [
+        "Mix the vinegar, peppercorn, salt, garlic and cayenne.",
+        "Butterfly the milkfish.",
+        "Put the fish and marinade in a sealed bag and refrigerate overnight.",
+        "Take out the fish and let the liquid drip off.",
+        "Fry in hot oil over medium heat until both sides are crisp.",
+        "Serve with spicy vinegar."
+      ],
+      "source_url": "https://panlasangpinoy.com/daing-na-bangus-fried-milkfish-marinated-in-vinegar/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 47,
+      "name": "Adobong Kangkong",
+      "description": "Water spinach cooked adobo style in soy sauce, vinegar and lots of garlic.",
+      "servings": 3,
+      "ingredients": ["1 bunch kangkong, leaves and stalks separated", "1 piece onion, chopped", "1 head garlic, crushed and chopped", "1/4 cup soy sauce", "1/8 cup vinegar", "1/2 cup water, optional", "3 tablespoons cooking oil", "Ground black pepper"],
+      "steps": [
+        "Fry the garlic in oil until golden and set some aside for topping.",
+        "Sauté the onion until soft.",
+        "Add the soy sauce, vinegar and water and bring to a boil.",
+        "Add the kangkong stalks and cook about 2 minutes.",
+        "Add the leaves, stir, then cover and cook 1 minute more.",
+        "Season with pepper, top with the fried garlic and serve."
+      ],
+      "source_url": "https://panlasangpinoy.com/adobong-kangkong/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 48,
+      "name": "Pork Barbecue",
+      "description": "Sweet and salty grilled pork skewers marinated in soy sauce and banana ketchup.",
+      "servings": null,
+      "ingredients": ["3 lbs pork shoulder, sliced into thin pieces", "2 sachets liquid seasoning (Knorr SavorRich)", "2 tablespoons brown sugar", "1/2 cup banana ketchup", "3 pieces calamansi", "6 cloves garlic, crushed", "1/2 cup soy sauce", "1/2 teaspoon ground black pepper"],
+      "steps": [
+        "Mix the pork with the liquid seasoning, soy sauce, ketchup, sugar, calamansi, garlic and pepper.",
+        "Marinate in the fridge for at least 3 hours.",
+        "Thread the pork onto bamboo skewers.",
+        "Grill 3–5 minutes per side until cooked.",
+        "Baste with soy sauce, ketchup and a little oil every time you turn them.",
+        "Serve with rice and spicy vinegar."
+      ],
+      "source_url": "https://panlasangpinoy.com/pork-barbecue/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 49,
+      "name": "Sinampalukang Manok",
+      "description": "Sour chicken soup flavored with young tamarind leaves, with eggplant and string beans.",
+      "servings": 4,
+      "ingredients": ["1.5 lbs chicken, cut into serving pieces", "1.5 cups young tamarind leaves", "1 tablespoon sinigang mix, optional", "1 medium Chinese eggplant, sliced", "0.5 lbs string beans, cut into 2-inch pieces", "2 cups fresh spinach", "2 tablespoons fish sauce", "4 cups water", "1 medium onion, sliced", "3 medium tomatoes, quartered", "1 thumb ginger, sliced", "3 tablespoons cooking oil"],
+      "steps": [
+        "Sauté the onion, tomatoes and ginger for 3–4 minutes.",
+        "Add the chicken and brown it for 5–7 minutes.",
+        "Add 1 tablespoon fish sauce, then the water, and bring to a boil.",
+        "Add the tamarind leaves, cover and simmer 20–25 minutes until the chicken is tender.",
+        "Stir in the sinigang mix and season with the rest of the fish sauce.",
+        "Add the eggplant and string beans and cook 5–7 minutes.",
+        "Add the spinach, cook 1–2 minutes and serve hot."
+      ],
+      "source_url": "https://panlasangpinoy.com/sinampalukang-manok/",
+      "closest_match": false,
+      "notes": ""
+    },
+    {
+      "id": 50,
+      "name": "Ginataang Hipon",
+      "description": "Shrimp simmered in coconut milk with garlic, ginger and chilies.",
+      "servings": null,
+      "ingredients": ["1 lb shrimp, cleaned", "2 cups coconut milk", "2 pieces long green chili, sliced", "2 pieces long red chili or 6 pieces Thai chili, sliced", "1 tablespoon ginger, minced", "1 medium onion, chopped", "3 teaspoons garlic, minced", "1 1/2 tablespoons fish sauce", "1/3 teaspoon ground black pepper", "2 tablespoons cooking oil"],
+      "steps": [
+        "Heat the oil and sauté the onion, ginger and garlic.",
+        "Add the pepper and fish sauce and cook 30 seconds.",
+        "Pour in the coconut milk and simmer 20–25 minutes until reduced by half.",
+        "Add the shrimp and cook 5–7 minutes.",
+        "Add the chilies and cook about 5 minutes.",
+        "Serve hot."
+      ],
+      "source_url": "https://panlasangpinoy.com/ginataang-hipon-recipe/",
+      "closest_match": false,
+      "notes": ""
+    }
+  ]
+}

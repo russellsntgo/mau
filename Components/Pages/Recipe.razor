@@ -1,0 +1,254 @@
+@page "/dish/{Id:int}"
+@implements IDisposable
+@inject FinderState State
+@inject UserData Data
+
+<PageTitle>@(dish == null ? "Dish not found" : dish.Name) - Mau</PageTitle>
+
+<div class="container page">
+    <a class="back-link" href="@BackLink()">← @BackText()</a>
+
+    @if (dish == null)
+    {
+        <div class="empty">
+            <h1 class="title">Dish not found</h1>
+            <p>There is no dish with this number.</p>
+            <a class="button primary" href="">Find dishes</a>
+        </div>
+    }
+    else
+    {
+        <section class="recipe-hero">
+            <DishImage Dish="dish" Kind="big" />
+            <div>
+                <span class="tag">@dish.Method</span>
+                <span class="tag mango">Main dish · Ulam</span>
+                <h1 class="display">@dish.Name</h1>
+                <p class="lead">@dish.Description</p>
+
+                <dl class="facts">
+                    <div><dt>Total time</dt><dd>about @TimeText(dish.CookTime)</dd></div>
+                    @if (dish.Servings != null)
+                    {
+                        <div><dt>Servings</dt><dd>@dish.Servings</dd></div>
+                    }
+                    else
+                    {
+                        <div><dt>Servings</dt><dd class="muted">not listed</dd></div>
+                    }
+                    <div><dt>Method</dt><dd>@dish.Method</dd></div>
+                </dl>
+                <p class="caption">
+                    Recipe from <a href="@dish.SourceUrl" target="_blank" rel="noopener">Panlasang Pinoy</a>
+                </p>
+
+                @if (State.Included().Count > 0)
+                {
+                    <div class="surface match-box">
+                        <div class="top">
+                            <span>@result.Reason()</span>
+                            <span class="score">@Percent()%</span>
+                        </div>
+                        <div class="progress" aria-hidden="true"><div style="width: @(Percent())%"></div></div>
+                    </div>
+                }
+                @if (avoided.Count > 0)
+                {
+                    <p class="notice error-text" role="alert">Heads up: this dish has @string.Join(", ", avoided), which you chose to avoid.</p>
+                }
+
+                <div class="recipe-actions">
+                    <button class="btn @(feedback.Cooked ? "on" : "")" aria-pressed="@(feedback.Cooked ? "true" : "false")" @onclick="() => Data.ToggleCooked(dish.Id)">
+                        @(feedback.Cooked ? "✓ I cooked this" : "I cooked this")
+                    </button>
+                    <button class="btn @(feedback.Vote == 1 ? "on" : "")" aria-pressed="@(feedback.Vote == 1 ? "true" : "false")" @onclick="() => Data.SetVote(dish.Id, 1)">
+                        👍 Liked it
+                    </button>
+                    <button class="btn @(feedback.Vote == -1 ? "on" : "")" aria-pressed="@(feedback.Vote == -1 ? "true" : "false")" @onclick="() => Data.SetVote(dish.Id, -1)">
+                        👎 Not for me
+                    </button>
+                </div>
+                @if (feedback.Cooked && feedback.CookedOn != null)
+                {
+                    <p class="caption">Cooked on @feedback.CookedOn.Value.ToString("MMM d, yyyy").</p>
+                }
+            </div>
+        </section>
+
+        <div class="recipe-grid">
+            <section class="surface">
+                <h2>Ingredients</h2>
+                <ul class="ing-list">
+                    @foreach (Ingredient ing in dish.Ingredients)
+                    {
+                        bool have = result.Have.Contains(ing.Name) || (ing.Optional && State.Included().Contains(ing.Name));
+                        <li>
+                            @if (have)
+                            {
+                                <span class="mark have" aria-hidden="true">✓</span>
+                            }
+                            else
+                            {
+                                <span class="mark need" aria-hidden="true"></span>
+                            }
+                            <span class="what">
+                                @Name(ing.Name)
+                                <span class="amount">@ing.Amount</span>
+                            </span>
+                            @if (State.Included().Count > 0)
+                            {
+                                @if (have)
+                                {
+                                    <span class="status have">You have</span>
+                                }
+                                else if (ing.Optional)
+                                {
+                                    <span class="status muted">Optional</span>
+                                }
+                                else
+                                {
+                                    <span class="status">Missing</span>
+                                }
+                            }
+                            else if (ing.Optional)
+                            {
+                                <span class="status muted">Optional</span>
+                            }
+                        </li>
+                    }
+                </ul>
+                @if (State.Included().Count == 0)
+                {
+                    <p class="caption"><a href="">Add your ingredients</a> to see which ones you already have.</p>
+                }
+            </section>
+
+            <section class="surface">
+                <h2>How to cook</h2>
+                @if (dish.Notes != "")
+                {
+                    <p class="caption">Note: @dish.Notes</p>
+                }
+                <ol class="cook-steps">
+                    @for (int i = 0; i < dish.Steps.Count; i++)
+                    {
+                        <li><span class="num n1" aria-hidden="true">@(i + 1)</span><span><span class="sr-only">Step @(i + 1): </span>@dish.Steps[i]</span></li>
+                    }
+                </ol>
+
+            </section>
+        </div>
+
+        <div class="recipe-grid recipe-more">
+            <section class="surface">
+                <h2>Allergens</h2>
+                @if (allergens.Count == 0)
+                {
+                    <p class="muted">None of the common allergens we check for are in the ingredient list.</p>
+                }
+                else
+                {
+                    <p>Contains: @string.Join("; ", allergens).</p>
+                }
+                <p class="caption">Based only on the ingredient list. Store-bought sauces and hotdogs can have other allergens, so check the labels.</p>
+            </section>
+            <section class="surface">
+                <h2>About your feedback</h2>
+                <p class="muted">
+                    Click a button again to undo it. Feedback is saved in this browser only. It is a small tie-breaker in the
+                    dish list (a liked dish goes before an equal match). It never hides a dish or beats having more of the
+                    ingredients. Nothing is trained, it is just a score.
+                </p>
+            </section>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    // where the user came from, ex. /dish/3?from=catalog
+    [SupplyParameterFromQuery] public string? From { get; set; }
+
+    Dish? dish;
+    FinderResult result = new FinderResult();
+    List<string> allergens = new List<string>();
+    List<string> avoided = new List<string>();
+
+    DishFeedback feedback => Data.GetFeedback(Id);
+    bool saved = false; // was this dish added to "dishes you opened"?
+
+    protected override void OnInitialized()
+    {
+        Data.Changed += OnDataChanged;
+    }
+
+    protected override void OnParametersSet()
+    {
+        dish = DishList.Dishes.FirstOrDefault(d => d.Id == Id);
+        saved = false;
+        if (dish == null)
+            return;
+
+        result = DishFinder.MakeResult(dish, State.Included());
+        allergens = DishFinder.AllergenNotes(dish);
+        avoided = State.Excluded().Where(x => dish.HasIngredient(x)).ToList();
+    }
+
+    void OnDataChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    // save the dish to the history once the saved data is loaded
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (dish != null && Data.Loaded && !saved)
+        {
+            saved = true;
+            await Data.AddOpened(dish.Id);
+        }
+    }
+
+    // "manok (chicken)" if the user typed manok
+    string Name(string ingredient)
+    {
+        Chip? chip = State.FindChip(ingredient);
+        if (chip != null && chip.Typed != "" && chip.Typed != ingredient)
+            return chip.Typed + " (" + ingredient + ")";
+        return ingredient;
+    }
+
+    int Percent()
+    {
+        if (result.Total == 0) return 0;
+        return result.Have.Count * 100 / result.Total;
+    }
+
+    string TimeText(int minutes)
+    {
+        if (minutes < 60) return minutes + " min";
+        int h = minutes / 60;
+        int m = minutes % 60;
+        string text = h + (h == 1 ? " hour" : " hours");
+        if (m > 0) text += " " + m + " min";
+        return text;
+    }
+
+    string BackLink()
+    {
+        if (From == "catalog") return "catalog";
+        return "results";
+    }
+
+    string BackText()
+    {
+        if (From == "catalog") return "Back to catalog";
+        return "Back to results";
+    }
+
+    public void Dispose()
+    {
+        Data.Changed -= OnDataChanged;
+    }
+}

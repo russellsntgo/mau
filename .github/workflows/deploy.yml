@@ -1,0 +1,60 @@
+# Puts Mau on GitHub Pages every time we push to main.
+# (Settings > Pages > Source must be set to "GitHub Actions" once.)
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Run the tests
+        run: dotnet run --project Tests
+
+      - name: Publish the app
+        run: dotnet publish Mau.csproj -c Release -o out
+
+      - name: Fix the paths for GitHub Pages
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          # the site is at https://<user>.github.io/<repo>/
+          # (or at the top if the repo is called <user>.github.io)
+          if [[ "$REPO" == *.github.io ]]; then BASE="/"; else BASE="/$REPO/"; fi
+          sed -i "s|<base href=\"/\" />|<base href=\"$BASE\" />|" out/wwwroot/index.html
+          # links like /catalog do not exist as files, so GitHub shows 404.html,
+          # which is the same app and opens the right page
+          cp out/wwwroot/index.html out/wwwroot/404.html
+          # let GitHub serve the _framework folder
+          touch out/wwwroot/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out/wwwroot
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

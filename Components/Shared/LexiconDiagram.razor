@@ -1,0 +1,429 @@
+<!-- Diagram of the Ingredient Recognizer R as a trie (like Figure 2 in our paper).
+     Every word entered so far is drawn as one tree from q_ε, so names with the same
+     start (ex. "ba" in baboy, bawang, baka) share the same states.
+     The navy path is the word being typed now.
+     q_acc, q_rej and dead are drawn small and faded on the right. To keep it readable the
+     "other" arrows to dead, the delimiter arrows of unfinished names to q_rej, and the arrows
+     from q_acc / q_rej back to q_ε are left out. The transition table under it has all of them. -->
+
+<div class="zoom-row">
+    <button class="btn" @onclick="ZoomOut" title="Make the diagram smaller">−</button>
+    <span class="caption">@((int)Math.Round(zoom * 100))%</span>
+    <button class="btn" @onclick="ZoomIn" title="Make the diagram bigger">+</button>
+    <button class="btn" @onclick="() => zoom = 1" >Reset</button>
+</div>
+
+<div class="diagram-box scroll trie-box">
+    <svg width="@Num(width * zoom)" height="@Num(height * zoom)" viewBox="0 0 @width @height" class="diagram trie">
+        <defs>
+            <marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0,0 L10,5 L0,10 z" class="arrowhead" />
+            </marker>
+            <marker id="arrowRNavy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0,0 L10,5 L0,10 z" class="arrowhead navy" />
+            </marker>
+            <marker id="arrowRAcc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0,0 L10,5 L0,10 z" class="arrowhead acc" />
+            </marker>
+            <marker id="arrowRRej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0,0 L10,5 L0,10 z" class="arrowhead rej" />
+            </marker>
+        </defs>
+
+        <!-- start arrow into q_ε -->
+        <line x1="@(boxX[START] - RADIUS - 24)" y1="@boxY[START]" x2="@(boxX[START] - RADIUS - 2)" y2="@boxY[START]" class="line" marker-end="url(#arrowR)" />
+
+        <!-- complete names go to q_acc on "," or Enter (dashed, like the paper) -->
+        @foreach (int q in states)
+        {
+            if (R.IsFullWord(q) && !preview.Contains(q))
+            {
+                bool taken = finishedAcc && q == LastOnPath();
+                <path d="@Curve(boxX[q] + RADIUS, boxY[q], EndX() - SMALL - 2, AccY())" fill="none"
+                      class="line dashed @(taken ? "taken" : "acc faded")" marker-end="url(#@(taken ? "arrowRNavy" : "arrowRAcc"))" />
+            }
+        }
+
+        <!-- dead goes to q_rej on "," or Enter (always drawn, navy if the word went this way) -->
+        <line x1="@EndX()" y1="@(DeadY() - SMALL)" x2="@EndX()" y2="@(RejY() + SMALL + 2)"
+              class="line @(wentDead && finishedRej ? "taken" : "faded")" marker-end="url(#@(wentDead && finishedRej ? "arrowRNavy" : "arrowR"))" />
+
+        <!-- the word being typed: a letter that is not in any name goes to dead,
+             "," or Enter after an unfinished name goes to q_rej.
+             these arrows go under the trie so they don't cross the other states -->
+        @if (wentDead)
+        {
+            <path d="@Under(LastOnPath(), DeadY())" fill="none" class="line taken" marker-end="url(#arrowRNavy)" />
+        }
+        else if (finishedRej)
+        {
+            <path d="@Under(LastOnPath(), RejY())" fill="none" class="line taken" marker-end="url(#arrowRNavy)" />
+        }
+
+        <!-- the trie: one arrow for each letter -->
+        @foreach (int q in states)
+        {
+            if (q == START)
+                continue;
+            int p = parent[q];
+            bool taken = path.Contains(q);
+            <g>
+                <line x1="@Num(EdgeX(boxX[p], boxY[p], boxX[q], boxY[q]))" y1="@Num(EdgeY(boxX[p], boxY[p], boxX[q], boxY[q]))"
+                      x2="@Num(EdgeX(boxX[q], boxY[q], boxX[p], boxY[p], 2))" y2="@Num(EdgeY(boxX[q], boxY[q], boxX[p], boxY[p], 2))"
+                      class="line @(taken ? "taken" : "") @(preview.Contains(q) ? "dashed next-line" : "")" marker-end="url(#@(taken ? "arrowRNavy" : "arrowR"))" />
+                <text x="@Num((boxX[p] + boxX[q]) / 2.0)" y="@Num((boxY[p] + boxY[q]) / 2.0 - 5)" class="line-label small @(taken ? "navy" : "") @(preview.Contains(q) ? "next-label" : "")">@Letter(letter[q])</text>
+            </g>
+        }
+
+        <!-- the states of the trie -->
+        @foreach (int q in states)
+        {
+            <g class="@(preview.Contains(q) ? "next-state" : "")">
+                <title>@R.StateName(q)@(R.IsFullWord(q) ? " = " + R.Nodes[q].Ingredient : "")@(preview.Contains(q) ? " (possible next letter)" : "")</title>
+                <circle cx="@boxX[q]" cy="@boxY[q]" r="@RADIUS" class="state @StateColor(q) @(q == M.Q ? "current" : "")" />
+                <text x="@boxX[q]" y="@(boxY[q] + 3)" class="state-text tiny">@ShortName(q)</text>
+                @if (R.IsFullWord(q) && R.Nodes[q].Ingredient != R.Nodes[q].Prefix && !preview.Contains(q))
+                {
+                    <g><text x="@boxX[q]" y="@(boxY[q] + RADIUS + 11)" class="state-sub tiny">(@R.Nodes[q].Ingredient)</text></g>
+                }
+            </g>
+        }
+
+        @if (moreNext > 0)
+        {
+            <g><text x="@(boxX[M.Q] + COL + RADIUS + 6)" y="@(boxY[lastPreview] + RADIUS + 18)" class="line-label small left next-label">+ @moreNext more</text></g>
+        }
+
+        <!-- the inputs on the arrows to q_acc, q_rej and dead -->
+        @if (states.Any(q => R.IsFullWord(q) && !preview.Contains(q)))
+        {
+        <g><text x="@(EndX() - SMALL - 8)" y="@(AccY() - 10)" class="line-label small right @(finishedAcc ? "navy" : "acc")">, ↵</text></g>
+        }
+        <g><text x="@(EndX() + 8)" y="@((RejY() + DeadY()) / 2 + 4)" class="line-label small left @(wentDead && finishedRej ? "navy" : "")">, ↵</text></g>
+        @if (wentDead)
+        {
+            <g><text x="@Num(UnderLabelX(LastOnPath()))" y="@(DeadY() - 7)" class="line-label small navy">other</text></g>
+        }
+        else if (finishedRej)
+        {
+            <g><text x="@Num(UnderLabelX(LastOnPath()))" y="@(RejY() - 7)" class="line-label small navy">, ↵</text></g>
+        }
+
+        <!-- q_acc, q_rej and dead: small and faded unless the word being typed went there -->
+        <g class="@(finishedAcc || M.Q == R.ACCEPT ? "" : "faded")">
+            <circle cx="@EndX()" cy="@AccY()" r="@(SMALL)" class="state acc @(M.Q == R.ACCEPT ? "current" : "")" />
+            <circle cx="@EndX()" cy="@AccY()" r="@(SMALL - 3)" class="ring" />
+            <text x="@EndX()" y="@(AccY() + 3)" class="state-text tiny white">q_acc</text>
+        </g>
+        <g class="@(finishedRej || M.Q == R.REJECT ? "" : "faded")">
+            <circle cx="@EndX()" cy="@RejY()" r="@(SMALL)" class="state rej @(M.Q == R.REJECT ? "current" : "")" />
+            <text x="@EndX()" y="@(RejY() + 3)" class="state-text tiny white">q_rej</text>
+        </g>
+        <g class="@(wentDead ? "" : "faded")">
+            <circle cx="@EndX()" cy="@DeadY()" r="@(SMALL)" class="state dead @(M.Q == R.DEAD ? "current" : "")" />
+            <text x="@EndX()" y="@(DeadY() + 3)" class="state-text tiny">dead</text>
+        </g>
+    </svg>
+</div>
+
+<!-- the full transition table of the states above: one next state for every symbol.
+     it is closed at first, click the button to open it -->
+<details class="dropdown">
+    <summary class="btn">Transition table (δ) of R</summary>
+<div class="table-box small-table">
+    <table>
+        <thead>
+            <tr>
+                <th>δ</th>
+                @foreach (char c in sigma)
+                {
+                    <th>@Letter(c)</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (int q in TableRows())
+            {
+                <tr class="@(q == M.Q ? "selected" : "")">
+                    <td><b>@R.StateName(q)</b></td>
+                    @foreach (char c in sigma)
+                    {
+                        int next = R.NextState(q, c);
+                        <td class="@CellColor(next)">@CellName(next)</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+</details>
+
+@code {
+    [Parameter]
+    public MauMachine M { get; set; } = new MauMachine();
+
+    IngredientRecognizer R = MauMachine.R;
+
+    // the alphabet: a-z, ñ, space, hyphen, comma, Enter
+    List<char> sigma = IngredientRecognizer.Alphabet();
+
+    const int START = IngredientRecognizer.START;
+
+    // sizes (small so a big trie still fits; use the zoom buttons to make it bigger)
+    const int RADIUS = 20;
+    const int SMALL = 16;       // radius of q_acc, q_rej and dead
+    const int COL = 66;         // space between letters
+    const int ROW = 50;         // space between branches
+    const int TOP = 34;
+
+    // parent and letter of every trie state (made once)
+    static Dictionary<int, int> parent = new Dictionary<int, int>();
+    static Dictionary<int, char> letter = new Dictionary<int, char>();
+
+    List<int> states = new List<int>();        // trie states that are drawn
+    Dictionary<int, int> boxX = new Dictionary<int, int>();
+    Dictionary<int, int> boxY = new Dictionary<int, int>();
+    List<int> path = new List<int>();          // states of the word being typed
+    List<int> preview = new List<int>();       // next states R can go to from the current state (dashed)
+    int moreNext = 0;                          // next states not drawn (too many)
+    int lastPreview = 0;
+    const int MAX_NEXT = 8;
+    bool wentDead = false;                     // the word went to the dead state
+    bool finishedAcc = false;                  // the word reached q_acc
+    bool finishedRej = false;                  // the word reached q_rej
+    int width = 400;
+    int height = 200;
+    int rows = 1;               // rows used by the trie
+    int maxDepth = 0;
+    double zoom = 1;
+
+    protected override void OnParametersSet()
+    {
+        if (parent.Count == 0)
+        {
+            for (int q = 0; q < R.Nodes.Count; q++)
+            {
+                foreach (var next in R.Nodes[q].Next)
+                {
+                    parent[next.Value] = q;
+                    letter[next.Value] = next.Key;
+                }
+            }
+        }
+
+        // 1. the states of every word read so far
+        states = new List<int>();
+        states.Add(START);
+        foreach (Move mv in M.Moves)
+        {
+            int q = mv.ToQ;
+            while (R.IsPrefixState(q) && !states.Contains(q))
+            {
+                states.Add(q);
+                q = parent.ContainsKey(q) ? parent[q] : START;
+            }
+        }
+
+        // 2. the path of the word being typed
+        path = new List<int>();
+        path.Add(START);
+        wentDead = false;
+        finishedAcc = false;
+        finishedRej = false;
+        foreach (Move mv in M.GetCurrentWordMoves())
+        {
+            if (mv.ToQ == R.ACCEPT) { finishedAcc = true; break; }
+            if (mv.ToQ == R.REJECT) { finishedRej = true; break; }
+            if (mv.ToQ == R.DEAD) { wentDead = true; continue; }
+            path.Add(mv.ToQ);
+        }
+
+        // 2b. the letters R can read next from the current state (only while typing a name)
+        preview = new List<int>();
+        moreNext = 0;
+        if (M.Q != START && R.IsPrefixState(M.Q) && states.Contains(M.Q))
+        {
+            foreach (var next in R.Nodes[M.Q].Next.OrderBy(n => n.Key))
+            {
+                if (states.Contains(next.Value))
+                    continue;
+                if (preview.Count < MAX_NEXT)
+                    preview.Add(next.Value);
+                else
+                    moreNext++;
+            }
+            states.AddRange(preview);
+            if (preview.Count > 0)
+                lastPreview = preview[preview.Count - 1];
+        }
+
+        // 3. place the states: x = number of letters, y = one row for each branch
+        boxX = new Dictionary<int, int>();
+        boxY = new Dictionary<int, int>();
+        maxDepth = 0;
+        int row = 0;
+        Place(START, ref row);
+        rows = Math.Max(row, 1);
+
+        width = EndX() + 60;
+        height = DeadY() + 34;
+    }
+
+    // places q and everything under it. returns the y of q
+    int Place(int q, ref int row)
+    {
+        int depth = q == START ? 0 : R.Nodes[q].Prefix.Length;
+        maxDepth = Math.Max(maxDepth, depth);
+        boxX[q] = 50 + depth * COL;
+
+        List<int> kids = Children(q);
+        if (kids.Count == 0)
+        {
+            boxY[q] = TOP + row * ROW + ROW / 2;
+            row++;
+        }
+        else
+        {
+            int first = 0, last = 0;
+            for (int i = 0; i < kids.Count; i++)
+            {
+                int y = Place(kids[i], ref row);
+                if (i == 0) first = y;
+                last = y;
+            }
+            boxY[q] = (first + last) / 2;
+        }
+        return boxY[q];
+    }
+
+    List<int> Children(int q)
+    {
+        List<int> kids = new List<int>();
+        foreach (var next in R.Nodes[q].Next.OrderBy(n => n.Key))
+        {
+            if (states.Contains(next.Value))
+                kids.Add(next.Value);
+        }
+        return kids;
+    }
+
+    int LastOnPath()
+    {
+        return path[path.Count - 1];
+    }
+
+    // x of q_acc, q_rej and dead (a column on the right)
+    int EndX()
+    {
+        return 50 + (maxDepth + 2) * COL;
+    }
+
+    // q_acc on top, q_rej and dead in two rows under the trie
+    int AccY() { return TOP + 10; }
+    int RejY() { return TOP + rows * ROW + 24; }
+    int DeadY() { return RejY() + 64; }
+
+    // an arrow from the bottom of state q down to the row y, then right to the end column
+    string Under(int q, int y)
+    {
+        double x1 = boxX[q] + RADIUS * 0.7;
+        double y1 = boxY[q] + RADIUS * 0.7;
+        return "M " + Num(x1) + " " + Num(y1) + " Q " + Num(boxX[q] + COL * 0.6) + " " + y + ", " + (EndX() - SMALL - 2) + " " + y;
+    }
+
+    double UnderLabelX(int q)
+    {
+        return (boxX[q] + COL * 0.6 + EndX()) / 2.0;
+    }
+
+    // a smooth curve from (x1, y1) to (x2, y2)
+    string Curve(double x1, double y1, double x2, double y2)
+    {
+        double mid = (x1 + x2) / 2;
+        return "M " + Num(x1) + " " + Num(y1) + " C " + Num(mid) + " " + Num(y1) + ", " + Num(mid) + " " + Num(y2) + ", " + Num(x2) + " " + Num(y2);
+    }
+
+    void ZoomIn()
+    {
+        if (zoom < 2) zoom += 0.2;
+    }
+
+    void ZoomOut()
+    {
+        if (zoom > 0.41) zoom -= 0.2;
+    }
+
+    // rows of the table: the states that are drawn
+    List<int> TableRows()
+    {
+        List<int> rows = new List<int>(path);
+        rows.Add(R.DEAD);
+        rows.Add(R.ACCEPT);
+        rows.Add(R.REJECT);
+        return rows;
+    }
+
+    string CellName(int q)
+    {
+        if (q == IngredientRecognizer.START) return "q_ε";
+        if (q == R.DEAD) return "dead";
+        if (q == R.ACCEPT) return "acc";
+        if (q == R.REJECT) return "rej";
+        return R.Nodes[q].Prefix.Replace(' ', '␣');
+    }
+
+    string CellColor(int q)
+    {
+        if (q == R.DEAD) return "cell-dead";
+        if (q == R.ACCEPT) return "cell-acc";
+        if (q == R.REJECT) return "cell-rej";
+        if (path.Contains(q)) return "cell-path";
+        return "";
+    }
+
+
+
+    // ---- geometry: lines stop at the edge of the circles ----
+
+    double EdgeX(double x, double y, double toX, double toY, double extra = 0)
+    {
+        double len = Math.Sqrt((toX - x) * (toX - x) + (toY - y) * (toY - y));
+        return x + (toX - x) / len * (RADIUS + extra);
+    }
+
+    double EdgeY(double x, double y, double toX, double toY, double extra = 0)
+    {
+        double len = Math.Sqrt((toX - x) * (toX - x) + (toY - y) * (toY - y));
+        return y + (toY - y) / len * (RADIUS + extra);
+    }
+
+
+    string StateColor(int q)
+    {
+        if (q == IngredientRecognizer.START) return "start";
+        if (R.IsFullWord(q)) return "full";
+        return "prefix";
+    }
+
+    // text inside the circle
+    string ShortName(int q)
+    {
+        if (q == IngredientRecognizer.START) return "q_ε";
+        string p = R.Nodes[q].Prefix.Replace(' ', '␣');
+        if (p.Length > 6)
+            return "…" + p.Substring(p.Length - 5);
+        return p;
+    }
+
+    string Letter(char c)
+    {
+        if (c == ' ') return "␣";
+        if (c == '\n') return "↵";
+        return c.ToString();
+    }
+
+    string Num(double d)
+    {
+        return d.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+    }
+}

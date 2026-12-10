@@ -1,0 +1,132 @@
+@page "/catalog"
+
+<PageTitle>Catalog - Mau</PageTitle>
+
+<!-- all the dishes in Mau, 5 in a row (like the top of the recipe page, but small) -->
+<div class="container page">
+    <h1 class="title">Dish catalog</h1>
+    <p class="lead">All @DishList.Dishes.Count dishes in Mau. Every recipe is from Panlasang Pinoy.</p>
+
+    <!-- dropdowns to filter the catalog -->
+    <div class="filters catalog-filters">
+        <div class="field search-field">
+            <label for="cat-search">Search</label>
+            <input id="cat-search" type="search" placeholder="Dish or ingredient, ex. adobo, chicken"
+                   @bind="search" @bind:event="oninput" />
+        </div>
+        <div class="field">
+            <label for="cat-method">Method</label>
+            <select id="cat-method" @bind="method">
+                <option value="">Any method</option>
+                @foreach (string m in DishFinder.AllMethods())
+                {
+                    <option value="@m">@m</option>
+                }
+            </select>
+        </div>
+        <div class="field">
+            <label for="cat-time">Time</label>
+            <select id="cat-time" @bind="maxMinutes">
+                <option value="0">Any time</option>
+                <option value="30">30 min or less</option>
+                <option value="45">45 min or less</option>
+                <option value="60">1 hour or less</option>
+                <option value="90">1.5 hours or less</option>
+            </select>
+        </div>
+        <span class="caption">Showing @Shown().Count of @DishList.Dishes.Count dishes</span>
+        @if (search != "" || method != "" || maxMinutes != 0)
+        {
+            <button class="plain-link" @onclick="ClearFilters">Clear filters</button>
+        }
+    </div>
+
+    @if (Shown().Count == 0)
+    {
+        <p class="caption" style="margin-top: 24px;">No dish matches your search.</p>
+    }
+
+    <div class="catalog">
+        @foreach (Dish dish in Shown())
+        {
+            <article class="catalog-card">
+                <a href="dish/@dish.Id?from=catalog">
+                    <img src="@DishImage.Photo(dish)" alt="Photo of @dish.Name" loading="lazy" />
+                </a>
+                <div class="catalog-body">
+                    <div>
+                        <span class="tag">@dish.Method</span>
+                        <span class="tag mango">Ulam</span>
+                    </div>
+                    <h2><a href="dish/@dish.Id?from=catalog">@dish.Name</a></h2>
+                    <p class="desc">@dish.Description</p>
+                    <dl class="facts small-facts">
+                        <div><dt>Time</dt><dd>@TimeText(dish.CookTime)</dd></div>
+                        <div><dt>Servings</dt><dd>@(dish.Servings == null ? "-" : dish.Servings.ToString())</dd></div>
+                    </dl>
+                    <p class="caption">
+                        Recipe from <a href="@dish.SourceUrl" target="_blank" rel="noopener">Panlasang Pinoy</a>
+                    </p>
+                </div>
+            </article>
+        }
+    </div>
+</div>
+
+@code {
+    string search = "";     // text in the search bar
+    string method = "";     // "" = any method
+    int maxMinutes = 0;     // 0 = any time
+
+    // the dishes that pass the search bar and the dropdowns
+    List<Dish> Shown()
+    {
+        string text = search.Trim().ToLower();
+        List<Dish> list = new List<Dish>();
+        foreach (Dish dish in DishList.Dishes)
+        {
+            if (text != "" && !Matches(dish, text))
+                continue;
+            if (method != "" && dish.Method != method)
+                continue;
+            if (maxMinutes != 0 && dish.CookTime > maxMinutes)
+                continue;
+            list.Add(dish);
+        }
+        return list;
+    }
+
+    // true if the dish name or one of its ingredients has the text
+    // (ex. "adobo" finds Pork Adobo, "manok" or "chicken" finds the chicken dishes)
+    bool Matches(Dish dish, string text)
+    {
+        if (dish.Name.ToLower().Contains(text))
+            return true;
+
+        // Filipino names like "manok" are turned into the ingredient name first
+        string? ingredient = IngredientParser.Recognize(text);
+        foreach (Ingredient ing in dish.Ingredients)
+        {
+            if (ing.Name.Contains(text) || ing.Name == ingredient)
+                return true;
+        }
+        return false;
+    }
+
+    void ClearFilters()
+    {
+        search = "";
+        method = "";
+        maxMinutes = 0;
+    }
+
+    // 90 -> "1 hr 30 min"
+    string TimeText(int minutes)
+    {
+        if (minutes < 60) return minutes + " min";
+        int h = minutes / 60;
+        int m = minutes % 60;
+        if (m == 0) return h + " hr";
+        return h + " hr " + m + " min";
+    }
+}

@@ -1,0 +1,105 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject UserData Data
+@inject NavigationManager Nav
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <div class="container bar">
+        <a class="logo" href="" aria-label="mau home">mau<span>.</span></a>
+
+        <button class="menu-btn" aria-expanded="@(menuOpen ? "true" : "false")" aria-controls="main-nav"
+                aria-label="Menu" @onclick="() => menuOpen = !menuOpen">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                @if (menuOpen)
+                {
+                    <path d="M6 6l12 12M18 6L6 18" />
+                }
+                else
+                {
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                }
+            </svg>
+        </button>
+
+        <nav id="main-nav" class="nav-links @(menuOpen ? "open" : "")" aria-label="Main">
+            <a href="" class="@(IsFinder() ? "active" : "")" aria-current="@(IsFinder() ? "page" : null)" @onclick="GoTop">Find dishes</a>
+            <a href="#how">How it works</a>
+            <a href="#behind">Behind Mau</a>
+            <NavLink href="catalog">Catalog</NavLink>
+            <NavLink href="history">History</NavLink>
+            <NavLink href="simulator">DFA Simulator</NavLink>
+        </nav>
+    </div>
+</header>
+
+@if (Data.Error != "")
+{
+    <div class="container page-alert">
+        <p class="notice" role="alert">@Data.Error</p>
+    </div>
+}
+
+<main id="main">
+    @Body
+</main>
+
+<footer class="site-footer">
+    <div class="container bar">
+        <span class="logo">mau<span>.</span></span>
+        <span>Filipino dish recommender · COSC 302 Automata and Language Theory</span>
+    </div>
+</footer>
+
+@code {
+    bool menuOpen = false;
+
+    protected override void OnInitialized()
+    {
+        Nav.LocationChanged += OnLocationChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // localStorage can only be read after the page is shown in the browser
+        if (firstRender)
+        {
+            Data.Changed += OnDataChanged;
+            await Data.LoadAsync();
+        }
+    }
+
+    void OnDataChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    // close the phone menu after going to another page
+    void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        menuOpen = false;
+        InvokeAsync(StateHasChanged);
+    }
+
+    // "Find dishes" is the home page and the results page
+    // "Find dishes" goes to the top of the home page (not to "How it works" or "Behind Mau")
+    async Task GoTop()
+    {
+        await JS.InvokeVoidAsync("window.scrollTo", 0, 0);
+    }
+
+    bool IsFinder()
+    {
+        string path = Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0];
+        return path == "" || path == "results";
+    }
+
+    public void Dispose()
+    {
+        Nav.LocationChanged -= OnLocationChanged;
+        Data.Changed -= OnDataChanged;
+    }
+}

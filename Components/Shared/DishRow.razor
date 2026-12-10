@@ -1,0 +1,19 @@
+<!-- one dish in a list (used on the History page) -->
+<li>
+    <a class="dish-row" href="dish/@Dish.Id">
+        <DishImage Dish="Dish" Kind="ring" />
+        <span>
+            <span class="name">@Dish.Name</span>
+            <span class="caption">@Text</span>
+        </span>
+    </a>
+    <a class="button outline small" href="dish/@Dish.Id">Open recipe</a>
+</li>
+
+@code {
+    [Parameter]
+    public Dish Dish { get; set; } = new Dish();
+
+    [Parameter]
+    public string Text { get; set; } = "";
+}

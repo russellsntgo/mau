@@ -1,0 +1,476 @@
+<!-- Diagram of the Dish Narrowing Machine N (like Figure 3 and Table 4 in the proposal).
+     The inputs are the ingredients typed so far. All states that can be reached from s0 are shown. -->
+
+@if (inputs.Count == 0)
+{
+    <p class="note">N reads the ingredients that R accepts. End an ingredient with "," or Enter to see the states of N.</p>
+}
+else
+{
+    <!-- shows what the arrow under the mouse means -->
+    <div class="hover-box">
+        @if (hovered != null)
+        {
+            <span>
+                <b>@names[hovered.From]</b> (@DishText(hovered.From))
+                <span class="hover-input">--@hovered.Label--></span>
+                <b>@names[hovered.To]</b> (@DishText(hovered.To))
+            </span>
+            <span class="gray">@HoverText()</span>
+        }
+        else
+        {
+            <span class="gray">Point the mouse at an arrow to see the state it comes from, the input, and the state it goes to.</span>
+        }
+    </div>
+}
+
+<div class="diagram-box scroll">
+    <svg width="@width" height="@height" viewBox="0 0 @width @height" class="diagram @(hovered != null ? "hovering" : "")">
+        <defs>
+            <marker id="arrowN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0,0 L10,5 L0,10 z" class="arrowhead" />
+            </marker>
+            <marker id="arrowNNavy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0,0 L10,5 L0,10 z" class="arrowhead navy" />
+            </marker>
+            <marker id="arrowNBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0,0 L10,5 L0,10 z" class="arrowhead blue" />
+            </marker>
+        </defs>
+
+        <!-- start arrow into s0 -->
+        <line x1="4" y1="@boxY[start]" x2="@(MARGIN - 2)" y2="@boxY[start]" class="line" marker-end="url(#arrowN)" />
+
+        <!-- gray arrows first, then the navy ones (path taken) on top -->
+        @foreach (Arrow a in arrows)
+        {
+            if (!a.Taken)
+            {
+                <path d="@a.Path" fill="none" class="line" marker-end="url(#arrowN)" />
+            }
+        }
+        @foreach (Arrow a in arrows)
+        {
+            if (a.Taken)
+            {
+                <path d="@a.Path" fill="none" class="line taken" marker-end="url(#arrowNNavy)" />
+            }
+        }
+
+        <!-- states -->
+        @foreach (ulong s in states)
+        {
+            int x = boxX[s];
+            int y = boxY[s];
+            int count = DishNarrowingMachine.CountDishes(s);
+            <g>
+                <title>@names[s] = @DishListText(s)</title>
+                <rect x="@x" y="@(y - BOX_H / 2)" width="@BOX_W" height="@BOX_H" rx="10"
+                      class="box @BoxColor(count) @(s == M.C ? "current" : "") @(IsHoverEnd(s) ? "hover-end" : "")" />
+                @if (count > 0)
+                {
+                    <!-- double border = accepting state -->
+                    <rect x="@(x + 4)" y="@(y - BOX_H / 2 + 4)" width="@(BOX_W - 8)" height="@(BOX_H - 8)" rx="7" class="ring" />
+                }
+                <text x="@(x + BOX_W / 2)" y="@(y - 6)" class="state-text big @(count == 0 ? "white" : "")">@names[s]</text>
+                <text x="@(x + BOX_W / 2)" y="@(y + 16)" class="state-sub @(count == 0 ? "white" : "")">@BoxText(s)</text>
+            </g>
+        }
+
+        <!-- labels of the arrows, on top of the lines (navy ones last so they are on top) -->
+        @foreach (Arrow a in arrows.OrderBy(a => a.Taken))
+        {
+            <g><text x="@Num(a.LabelX)" y="@Num(a.LabelY)" class="line-label big @(a.Taken ? "navy" : "") @(a.IsLoop ? "left" : "")">@a.Label</text></g>
+        }
+
+        <!-- the arrow under the mouse, drawn again in blue -->
+        @if (hovered != null)
+        {
+            <g>
+                <path d="@hovered.Path" fill="none" class="line hover" marker-end="url(#arrowNBlue)" />
+                <text x="@Num(hovered.LabelX)" y="@Num(hovered.LabelY)" class="line-label big hover @(hovered.IsLoop ? "left" : "")">@hovered.Label</text>
+            </g>
+        }
+
+        <!-- invisible thick lines so it is easy to point at an arrow -->
+        @foreach (Arrow a in arrows)
+        {
+            double boxLeft = a.IsLoop ? a.LabelX : a.LabelX - a.Label.Length * 4.5;
+            <g class="hit" @onmouseenter="() => hovered = a" @onmouseleave="() => hovered = null">
+                <path d="@a.Path" fill="none" class="hit-line" />
+                <rect x="@Num(boxLeft)" y="@Num(a.LabelY - 15)" width="@Num(a.Label.Length * 9)" height="20" class="hit-box" />
+            </g>
+        }
+    </svg>
+</div>
+
+@if (inputs.Count > 0)
+{
+    <!-- transition table like Table 4 -->
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>State</th>
+                    <th>Dishes left</th>
+                    @foreach (string x in inputs)
+                    {
+                        <th>@x</th>
+                    }
+                    <th>Accepting</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (ulong s in states)
+                {
+                    <tr class="@(s == M.C ? "selected" : "")">
+                        <td><b>@names[s]</b></td>
+                        <td>@N.SetToString(s, 8)</td>
+                        @foreach (string x in inputs)
+                        {
+                            ulong next = N.NextState(s, x);
+                            <td>@(names.ContainsKey(next) ? names[next] : "...")</td>
+                        }
+                        <td>@(DishNarrowingMachine.IsAccepting(s) ? "yes" : "no")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public MauMachine M { get; set; } = new MauMachine();
+
+    DishNarrowingMachine N = MauMachine.N;
+    ulong start = MauMachine.N.AllDishes;
+
+    // sizes
+    const int BOX_W = 180;
+    const int BOX_H = 66;
+    const int COL_GAP = 430;
+    const int ROW_GAP = 160;
+    const int MARGIN = 36;
+    const int MAX_STATES = 40; // too many states will be hard to read
+
+    class Arrow
+    {
+        public ulong From;
+        public ulong To;
+        public string Path = "";   // svg path
+        public string Label = "";  // the ingredient(s)
+        public double LabelX;
+        public double LabelY;
+        public bool Taken;         // part of the path N took
+        public bool IsLoop;
+    }
+
+    List<string> inputs = new List<string>();                   // ingredients typed so far (the alphabet)
+    List<ulong> states = new List<ulong>();                     // all states drawn
+    Dictionary<ulong, string> names = new Dictionary<ulong, string>();  // s0, s1, s2...
+    Dictionary<ulong, int> level = new Dictionary<ulong, int>();        // column of each state
+    Dictionary<ulong, int> boxX = new Dictionary<ulong, int>();         // left side of the box
+    Dictionary<ulong, int> boxY = new Dictionary<ulong, int>();         // middle of the box
+    List<string> takenMoves = new List<string>();               // moves N made, saved as "from>to"
+    Dictionary<ulong, List<string>> loops = new Dictionary<ulong, List<string>>();
+    List<Arrow> arrows = new List<Arrow>();
+    int width = 400;
+    int height = 220;
+    Arrow? hovered;                                             // arrow under the mouse
+
+    protected override void OnParametersSet()
+    {
+        inputs = new List<string>();
+        foreach (Rule rule in M.Rules)
+        {
+            if (!inputs.Contains(rule.Ingredient))
+                inputs.Add(rule.Ingredient);
+        }
+
+        FindStates();
+        NameStates();
+        PlaceStates();
+        MakeArrows();
+        hovered = null;
+    }
+
+    // step 1: find all states that can be reached from s0 using BFS
+    void FindStates()
+    {
+        level = new Dictionary<ulong, int>();
+        level[start] = 0;
+        List<ulong> order = new List<ulong>();
+        order.Add(start);
+
+        for (int i = 0; i < order.Count; i++)
+        {
+            foreach (string x in inputs)
+            {
+                ulong next = N.NextState(order[i], x);
+                if (!level.ContainsKey(next))
+                {
+                    level[next] = level[order[i]] + 1;
+                    order.Add(next);
+                }
+            }
+        }
+
+        // the path N really took (go through the ingredients in the order they were typed)
+        takenMoves = new List<string>();
+        loops = new Dictionary<ulong, List<string>>();
+        List<ulong> onPath = new List<ulong>();
+        onPath.Add(start);
+        ulong c = start;
+        foreach (Rule rule in M.Rules)
+        {
+            ulong next = N.NextState(c, rule.Ingredient);
+            if (next != c)
+            {
+                takenMoves.Add(c + ">" + next);
+            }
+            else
+            {
+                // the ingredient did not remove any dish, so it is a self-loop
+                if (!loops.ContainsKey(c))
+                    loops[c] = new List<string>();
+                if (!loops[c].Contains(rule.Ingredient))
+                    loops[c].Add(rule.Ingredient);
+            }
+            onPath.Add(next);
+            c = next;
+        }
+
+        // if there are too many states, only keep the first ones and the path taken
+        states = new List<ulong>();
+        for (int i = 0; i < order.Count; i++)
+        {
+            if (i < MAX_STATES || onPath.Contains(order[i]))
+                states.Add(order[i]);
+        }
+        // note: the empty set ∅ (dead / trap state of N) is only in the list when
+        // the typed ingredients reach it, that is when no dish has all of them
+    }
+
+    // step 2: name the states s0, s1, s2... and put the empty set last
+    void NameStates()
+    {
+        if (states.Contains(0))
+        {
+            states.Remove(0);
+            states.Add(0);
+        }
+
+        names = new Dictionary<ulong, string>();
+        for (int i = 0; i < states.Count; i++)
+            names[states[i]] = "s" + i;
+    }
+
+    // step 3: put each state in a column based on its level
+    void PlaceStates()
+    {
+        int lastLevel = 0;
+        foreach (ulong s in states)
+        {
+            if (s != 0 && level[s] > lastLevel)
+                lastLevel = level[s];
+        }
+
+        // group the states by column, the empty set goes in its own last column
+        Dictionary<int, List<ulong>> columns = new Dictionary<int, List<ulong>>();
+        foreach (ulong s in states)
+        {
+            int col = (s == 0) ? lastLevel + 1 : level[s];
+            if (!columns.ContainsKey(col))
+                columns[col] = new List<ulong>();
+            columns[col].Add(s);
+        }
+
+        int tallest = 0;
+        int lastCol = 0;
+        foreach (var col in columns)
+        {
+            tallest = Math.Max(tallest, col.Value.Count);
+            lastCol = Math.Max(lastCol, col.Key);
+        }
+
+        height = Math.Max(tallest * ROW_GAP + 100, 220); // extra space on top for self-loops
+        width = lastCol * COL_GAP + MARGIN * 2 + BOX_W;
+
+        boxX = new Dictionary<ulong, int>();
+        boxY = new Dictionary<ulong, int>();
+        foreach (var col in columns)
+        {
+            List<ulong> list = col.Value;
+            int top = height / 2 - (list.Count - 1) * ROW_GAP / 2;
+            for (int row = 0; row < list.Count; row++)
+            {
+                boxX[list[row]] = MARGIN + col.Key * COL_GAP;
+                boxY[list[row]] = top + row * ROW_GAP;
+            }
+        }
+    }
+
+    // step 4: make the arrows
+    void MakeArrows()
+    {
+        arrows = new List<Arrow>();
+
+        // every state gets a move for every ingredient, so the diagram is a complete DFA.
+        // ingredients that go to the same state share one arrow.
+        List<Arrow> moves = new List<Arrow>();
+        foreach (ulong s in states)
+        {
+            Dictionary<ulong, List<string>> targets = new Dictionary<ulong, List<string>>();
+            foreach (string x in inputs)
+            {
+                ulong t = N.NextState(s, x);
+                if (!targets.ContainsKey(t))
+                    targets[t] = new List<string>();
+                targets[t].Add(x);
+            }
+
+            foreach (ulong t in targets.Keys)
+            {
+                if (!boxX.ContainsKey(t))
+                    continue; // state not drawn (too many states)
+
+                Arrow a = new Arrow();
+                a.From = s;
+                a.To = t;
+                a.Label = string.Join(", ", targets[t]);
+                if (t == s)
+                {
+                    // the ingredients don't remove any dish, so N stays here (self-loop)
+                    a.IsLoop = true;
+                    a.Taken = loops.ContainsKey(s);
+                    MakeLoop(a);
+                    arrows.Add(a);
+                }
+                else
+                {
+                    a.Taken = takenMoves.Contains(s + ">" + t);
+                    moves.Add(a);
+                }
+            }
+        }
+
+        int lane = 0; // each arrow inside the same column gets its own lane
+        foreach (Arrow a in moves)
+        {
+            // spread the arrows along the side of the box so they don't start at the same point
+            List<Arrow> outs = moves.Where(m => m.From == a.From).OrderBy(m => boxY[m.To]).ToList();
+            List<Arrow> ins = moves.Where(m => m.To == a.To).OrderBy(m => boxY[m.From]).ToList();
+            double x1 = boxX[a.From] + BOX_W;
+            double y1 = boxY[a.From] + Spread(outs.IndexOf(a), outs.Count);
+            double x2 = boxX[a.To];
+            double y2 = boxY[a.To] + Spread(ins.IndexOf(a), ins.Count);
+
+            if (x2 > x1)
+            {
+                // straight line to the next column.
+                // the label goes at a different place on each line so they don't cover each other
+                a.Path = "M " + Num(x1) + " " + Num(y1) + " L " + Num(x2 - 1) + " " + Num(y2);
+                double t = 0.5;
+                if (outs.Count > 1)
+                    t = 0.3 + 0.4 * outs.IndexOf(a) / (outs.Count - 1);
+                a.LabelX = x1 + (x2 - x1) * t;
+                a.LabelY = y1 + (y2 - y1) * t - 6;
+            }
+            else
+            {
+                // same column: go right, then up or down, then back left
+                double side = x1 + 24 + lane * 16;
+                lane++;
+                double back = boxX[a.To] + BOX_W + 1;
+                a.Path = "M " + Num(x1) + " " + Num(y1) + " L " + Num(side) + " " + Num(y1)
+                       + " L " + Num(side) + " " + Num(y2) + " L " + Num(back) + " " + Num(y2);
+                a.LabelX = side + 6 + a.Label.Length * 4;
+                a.LabelY = (y1 + y2) / 2;
+                width = Math.Max(width, (int)(side + a.Label.Length * 9 + 20));
+            }
+            arrows.Add(a);
+        }
+    }
+
+    // a square loop on top of the box with the label on its right
+    void MakeLoop(Arrow loop)
+    {
+        int cx = boxX[loop.From] + BOX_W / 2;
+        int top = boxY[loop.From] - BOX_H / 2;
+        loop.Path = "M " + (cx - 22) + " " + top + " V " + (top - 30) + " H " + (cx + 22) + " V " + (top - 1);
+        loop.LabelX = cx + 30;
+        loop.LabelY = top - 20;
+        width = Math.Max(width, (int)(cx + 30 + loop.Label.Length * 9 + 20));
+    }
+
+    // where the i-th of n arrows starts or ends on the side of a box
+    double Spread(int i, int n)
+    {
+        if (n <= 1)
+            return 0;
+        return -BOX_H * 0.3 + i * (BOX_H * 0.6 / (n - 1));
+    }
+
+    string BoxColor(int count)
+    {
+        if (count == 0) return "none";
+        if (count == 1) return "one";
+        return "many";
+    }
+
+    // text under the state name
+    string BoxText(ulong s)
+    {
+        int count = DishNarrowingMachine.CountDishes(s);
+        if (s == start) return "D (all " + count + ")";
+        if (count == 0) return "∅";
+
+        // show the dish codes if they fit, if not just the number
+        string set = N.SetToString(s, 100);
+        if (set.Length <= 22)
+            return set;
+        return count + " dishes";
+    }
+
+    string DishText(ulong s)
+    {
+        int count = DishNarrowingMachine.CountDishes(s);
+        if (count == 0) return "no dishes";
+        if (count == 1) return "1 dish";
+        return count + " dishes";
+    }
+
+    // the list of dishes shown when you hover a state
+    string DishListText(ulong s)
+    {
+        if (s == 0) return "∅";
+        List<string> list = new List<string>();
+        foreach (Dish d in N.GetDishes(s))
+            list.Add(d.Code + " " + d.Name);
+        return string.Join(", ", list);
+    }
+
+    string HoverText()
+    {
+        if (hovered == null)
+            return "";
+        if (hovered.From == hovered.To)
+            return "This ingredient does not remove any dish, so N stays in the same state.";
+
+        string firstInput = hovered.Label.Split(", ")[0];
+        int removed = DishNarrowingMachine.CountDishes(hovered.From) - DishNarrowingMachine.CountDishes(hovered.To);
+        return "δ(" + names[hovered.From] + ", " + firstInput + ") = " + names[hovered.To] + ": this removes " + removed + " dish(es).";
+    }
+
+    bool IsHoverEnd(ulong s)
+    {
+        return hovered != null && (hovered.From == s || hovered.To == s);
+    }
+
+    string Num(double d)
+    {
+        return d.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+    }
+}
