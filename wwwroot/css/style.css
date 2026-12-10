@@ -1229,12 +1229,24 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     border-radius: var(--radius-lg);
 }
 
+/* photo on top and the dish name under it, in one card */
 .preview-card {
     display: block;
-    margin-top: 16px;
-    padding: 16px 24px;
+    padding: 0;
+    overflow: hidden;
     text-decoration: none;
     color: inherit;
+}
+
+.preview-card .hero-photo,
+.preview-card .pan-card {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.preview-text {
+    padding: 16px 24px;
 }
 
 /* orange card with an empty pan (home page, no ingredients yet) */
@@ -1256,10 +1268,6 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     stroke-width: 5;
     stroke-linejoin: round;
     stroke-linecap: round;
-}
-
-.hero-art .preview-card:first-child {
-    margin-top: 0;
 }
 
 .preview-card .top {

@@ -128,31 +128,36 @@
         <div class="hero-art">
             @if (top != null)
             {
-                <DishImage Dish="top.Dish" Kind="hero" />
+                <!-- photo and name in one card -->
                 <a class="surface preview-card" href="dish/@top.Dish.Id">
-                    <div class="top">
-                        <h3>@top.Dish.Name</h3>
-                        <span class="score">@top.Have.Count of @top.Total</span>
+                    <DishImage Dish="top.Dish" Kind="hero" />
+                    <div class="preview-text">
+                        <div class="top">
+                            <h3>@top.Dish.Name</h3>
+                            <span class="score">@top.Have.Count of @top.Total</span>
+                        </div>
+                        <p>@(top.Missing.Count == 0 ? "You have everything!" : "Missing: " + string.Join(", ", top.Missing.Take(3)) + (top.Missing.Count > 3 ? "..." : ""))</p>
                     </div>
-                    <p>@(top.Missing.Count == 0 ? "You have everything!" : "Missing: " + string.Join(", ", top.Missing.Take(3)) + (top.Missing.Count > 3 ? "..." : ""))</p>
                 </a>
             }
             else
             {
                 <!-- empty pan while there are no ingredients yet -->
-                <div class="pan-card">
-                    <svg viewBox="0 0 200 80" class="pan" aria-hidden="true">
-                        <!-- the pan -->
-                        <path d="M 10 30 H 112 V 44 Q 112 66 90 66 H 32 Q 10 66 10 44 Z" />
-                        <!-- the handle -->
-                        <path d="M 112 36 H 122 Q 126 36 128 31 Q 131 25 140 23 L 186 13 Q 194 12 194 19 Q 194 25 187 26 L 142 35 Q 135 37 133 42 Q 131 46 124 46 H 112" />
-                    </svg>
-                </div>
                 <div class="surface preview-card">
-                    <div class="top">
-                        <h3>Your best match</h3>
+                    <div class="pan-card">
+                        <svg viewBox="0 0 200 80" class="pan" aria-hidden="true">
+                            <!-- the pan -->
+                            <path d="M 10 30 H 112 V 44 Q 112 66 90 66 H 32 Q 10 66 10 44 Z" />
+                            <!-- the handle -->
+                            <path d="M 112 36 H 122 Q 126 36 128 31 Q 131 25 140 23 L 186 13 Q 194 12 194 19 Q 194 25 187 26 L 142 35 Q 135 37 133 42 Q 131 46 124 46 H 112" />
+                        </svg>
                     </div>
-                    <p>Add ingredients and the best dish for them shows here.</p>
+                    <div class="preview-text">
+                        <div class="top">
+                            <h3>Your best match</h3>
+                        </div>
+                        <p>Add ingredients and the best dish for them shows here.</p>
+                    </div>
                 </div>
             }
 
