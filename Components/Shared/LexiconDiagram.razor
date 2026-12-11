@@ -78,8 +78,8 @@
                 {
                     <circle cx="@boxX[q]" cy="@boxY[q]" r="@(RADIUS - 4)" class="ring" />
                 }
-                <text x="@boxX[q]" y="@(boxY[q] + 3)" class="state-text tiny">q@(q)</text>
-                <text x="@boxX[q]" y="@(boxY[q] + RADIUS + 13)" class="state-prefix">"@ShortName(q)"</text>
+                <text x="@boxX[q]" y="@(boxY[q] + 3)" class="state-text @NameSize(q)">@ShortName(q)</text>
+                <text x="@boxX[q]" y="@(boxY[q] + RADIUS + 13)" class="state-prefix">q@(q)</text>
                 @if (R.IsFullWord(q) && R.Nodes[q].Ingredient != R.Nodes[q].Prefix && !preview.Contains(q))
                 {
                     <g><text x="@boxX[q]" y="@(boxY[q] + RADIUS + 25)" class="state-sub tiny">= @R.Nodes[q].Ingredient</text></g>
@@ -167,7 +167,7 @@
     const int START = IngredientRecognizer.START;
 
     // sizes, kept small (theres zoom anyway)
-    const int RADIUS = 20;
+    const int RADIUS = 24;
     const int SMALL = 16; // radius of q_acc, q_rej and dead
     const int COL = 76; // space between letters
     const int ROW = 74; // space between branches
@@ -402,14 +402,23 @@
         return "prefix";
     }
 
-    // text inside the circle
+    // prefix shown inside the circle
     string ShortName(int q)
     {
         if (q == IngredientRecognizer.START) return "ε";
         string p = R.Nodes[q].Prefix.Replace(' ', '␣');
-        if (p.Length > 9)
-            return "…" + p.Substring(p.Length - 8);
+        if (p.Length > 6)
+            return "…" + p.Substring(p.Length - 5);
         return p;
+    }
+
+    // smaller font for longer prefixes so it fits in the circle
+    string NameSize(int q)
+    {
+        int n = ShortName(q).Length;
+        if (n <= 3) return "name-big";
+        if (n <= 5) return "name-mid";
+        return "name-small";
     }
 
     string Letter(char c)

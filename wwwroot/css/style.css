@@ -2109,7 +2109,12 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     fill: #2e7d4f;
 }
 
-/* the prefix under each state of R */
+/* prefix inside each state of R */
+.state-text.name-big { font-size: 11px; }
+.state-text.name-mid { font-size: 9.5px; }
+.state-text.name-small { font-size: 8.5px; }
+
+/* the state number under each state of R */
 .state-prefix {
     font-family: 'Poppins', Arial, sans-serif;
     font-size: 10.5px;
