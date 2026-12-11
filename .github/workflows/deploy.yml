@@ -1,5 +1,5 @@
-# Puts Mau on GitHub Pages every time we push to main.
-# (Settings > Pages > Source must be set to "GitHub Actions" once.)
+# deploys to github pages every push to main
+# (pages source has to be set to github actions)
 name: Deploy to GitHub Pages
 
 on:

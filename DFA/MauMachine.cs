@@ -3,28 +3,27 @@ using Mau.Models;
 
 namespace Mau.DFA
 {
-    // The whole machine M = R x N (product of the two machines).
-    // The state of M is (q, C).
-    // Every symbol moves R. When R goes to q_acc, N also reads the ingredient.
+    // M = R x N, state is (q, C)
+    // every char moves R. N only moves when R gets to q_acc
     public class MauMachine
     {
-        // R and N are only made once
+        // only built once
         public static IngredientRecognizer R = new IngredientRecognizer();
         public static DishNarrowingMachine N = new DishNarrowingMachine(DishList.Dishes);
 
-        public int Q = IngredientRecognizer.START;  // state of R
-        public ulong C = N.AllDishes;               // state of N
+        public int Q = IngredientRecognizer.START; // state of R
+        public ulong C = N.AllDishes; // state of N
 
         public List<Move> Moves = new List<Move>();
         public List<Rule> Rules = new List<Rule>();
         public List<string> Warnings = new List<string>();
 
-        public int WordStart = -1;   // where the current word starts in the text (-1 = no word)
-        public string Word = "";     // the current word
+        public int WordStart = -1; // where the current word starts in the text (-1 = no word)
+        public string Word = ""; // the current word
 
-        public bool HasSpace = false; // a space we are holding until we see the next char (part of the state of M)
+        public bool HasSpace = false; // held space, we only know what to do with it after the next char
 
-        // runs the machine on the whole text from the start
+        // run on the whole text
         public static MauMachine RunText(string text, int maxMoves = 100000)
         {
             MauMachine m = new MauMachine();
@@ -37,10 +36,8 @@ namespace Mau.DFA
             return m;
         }
 
-        // reads one character from the text box
-        // - makes it lowercase
-        // - ignores characters that are not in the alphabet
-        // - removes the space before a comma, ex. "salt ," is the same as "salt,"
+        // reads one char from the text box. lowercase, skip chars not in sigma,
+        // and "salt ," is read like "salt,"
         public void ReadChar(char ch, int position)
         {
             char c = char.ToLower(ch);
@@ -89,7 +86,7 @@ namespace Mau.DFA
 
             if (move.ToQ == R.ACCEPT)
             {
-                // R found a full ingredient so N reads it
+                // R accepted it so N reads the ingredient
                 TrieNode node = R.Nodes[move.FromQ];
                 move.Ingredient = node.Ingredient;
                 move.ToC = N.NextState(C, node.Ingredient!);
@@ -116,8 +113,7 @@ namespace Mau.DFA
             Moves.Add(move);
         }
 
-        // the moves of the word being typed (or the last finished word)
-        // used to draw the diagram of R
+        // moves of the current word, for the R diagram
         public List<Move> GetCurrentWordMoves()
         {
             List<Move> result = new List<Move>();
@@ -149,7 +145,7 @@ namespace Mau.DFA
             return R.GetSuggestions(Q);
         }
 
-        // the dishes left, sorted by how many ingredients are still missing
+        // dishes left, fewest missing first
         public List<DishResult> GetResults()
         {
             List<string> typed = new List<string>();

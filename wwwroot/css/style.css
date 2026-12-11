@@ -530,7 +530,7 @@ tr.selected td {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* the ingredient labels on the arrows of the Dish Narrowing Machine use Arial */
+/* N arrow labels use Arial */
 .narrowing .line-label,
 .narrowing .hover-input {
     font-family: Arial, Helvetica, sans-serif;
@@ -584,10 +584,7 @@ tr.selected td {
 }
 
 
-/* ===================================================== */
-/* Mau app (Dish Finder) - follows the Mau brand kit     */
-/* uses the variables from tokens.css                    */
-/* ===================================================== */
+/* dish finder app (uses tokens.css) */
 
 .container.wide {
     max-width: 1440px; /* the DFA Simulator diagrams need more room */
@@ -627,7 +624,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     outline-offset: 2px;
 }
 
-/* the page title gets focus after moving to another page (for screen readers), no outline needed */
+/* page title gets focus after navigating, no outline */
 h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     outline: none;
 }
@@ -636,7 +633,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     display: none;
 }
 
-/* ---------- header ---------- */
+/* header */
 
 .site-header {
     background-color: var(--white);
@@ -737,7 +734,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     }
 }
 
-/* ---------- footer ---------- */
+/* footer */
 
 .site-footer {
     background-color: var(--adobo-900);
@@ -768,7 +765,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     margin-top: 16px;
 }
 
-/* ---------- text ---------- */
+/* text */
 
 .display {
     margin: 0;
@@ -818,7 +815,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     min-height: 44px;
 }
 
-/* ---------- buttons ---------- */
+/* buttons */
 
 .button {
     display: inline-flex;
@@ -891,7 +888,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     font-weight: 600;
 }
 
-/* ---------- cards and panels ---------- */
+/* cards and panels */
 
 .surface {
     background-color: var(--white);
@@ -942,7 +939,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     justify-content: center;
 }
 
-/* ---------- pills ---------- */
+/* pills */
 
 .pill {
     display: inline-flex;
@@ -1085,7 +1082,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     border-radius: var(--radius-pill);
 }
 
-/* ---------- home: hero ---------- */
+/* home: hero */
 
 .hero {
     display: grid;
@@ -1345,7 +1342,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     max-width: 760px;
 }
 
-/* ---------- results page ---------- */
+/* results page */
 
 .search-bar {
     display: flex;
@@ -1521,7 +1518,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     color: var(--adobo-600);
 }
 
-/* ---------- recipe page ---------- */
+/* recipe page */
 
 .back-link {
     display: inline-block;
@@ -1686,7 +1683,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     margin-top: var(--space-6);
 }
 
-/* ---------- pantry, favorites, history ---------- */
+/* pantry, favorites, history */
 
 .page-head {
     margin-bottom: 24px;
@@ -1749,7 +1746,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     flex-wrap: wrap;
 }
 
-/* ---------- phones ---------- */
+/* phones */
 
 @media (max-width: 900px) {
     .hero {
@@ -1950,7 +1947,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     border-radius: var(--radius-lg);
 }
 
-/* ---------- history page ---------- */
+/* history page */
 
 .history-tabs {
     display: flex;
@@ -2001,7 +1998,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     margin: 12px 0 0 0;
 }
 
-/* ---------- behind mau (group members) ---------- */
+/* behind mau (group members) */
 
 /* story on the left, big logo on the right */
 .behind-story {
@@ -2080,12 +2077,12 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     }
 }
 
-/* so the sticky header does not cover a section when you jump to it from the menu */
+/* so the sticky header doesnt cover the section */
 .section {
     scroll-margin-top: 96px;
 }
 
-/* ---------- trie diagram of R ---------- */
+/* trie diagram of R */
 
 .zoom-row {
     display: flex;
@@ -2112,6 +2109,14 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     fill: #2e7d4f;
 }
 
+/* the prefix under each state of R */
+.state-prefix {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 10.5px;
+    fill: #6b5546;
+    text-anchor: middle;
+}
+
 /* q_acc, q_rej and dead when the word being typed is not there */
 .faded {
     opacity: 0.6;
@@ -2134,7 +2139,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {
     fill: #9a8576;
 }
 
-/* ---------- catalog page (5 dishes in a row) ---------- */
+/* catalog page (5 dishes in a row) */
 
 .catalog {
     display: grid;

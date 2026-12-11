@@ -4,7 +4,7 @@ using Microsoft.JSInterop;
 
 namespace Mau.Services
 {
-    // one saved search (for Search History and to keep the current search after a refresh)
+    // one saved search
     public class SavedSearch
     {
         public long Id { get; set; }
@@ -18,7 +18,7 @@ namespace Mau.Services
     public class DishFeedback
     {
         public int DishId { get; set; }
-        public int Vote { get; set; }         // 1 = thumbs up, -1 = thumbs down, 0 = none
+        public int Vote { get; set; } // 1 = thumbs up, -1 = thumbs down, 0 = none
         public bool Cooked { get; set; }
         public DateTime? CookedOn { get; set; }
     }
@@ -40,10 +40,7 @@ namespace Mau.Services
         public SavedSearch? Current { get; set; }
     }
 
-    // Search history, dishes opened and feedback.
-    // There is no server database, so this is saved in the browser's localStorage.
-    // It stays on this browser only (not synced to other devices) and is gone if the
-    // browser data is cleared.
+    // no server so this goes to localStorage (this browser only)
     public class UserData
     {
         public const int VERSION = 2; // 2 = the dishes from mau_recipes.json
@@ -66,7 +63,7 @@ namespace Mau.Services
         public List<OpenedDish> Opened { get { return data.Opened; } }
         public SavedSearch? Current { get { return data.Current; } }
 
-        // ---------- load and save ----------
+        // load and save
 
         public async Task LoadAsync()
         {
@@ -106,7 +103,7 @@ namespace Mau.Services
             }
         }
 
-        // reads the saved json. bad or old data is thrown away so the app never crashes
+        // load the json. if its broken or old we just start over
         public static SavedData Parse(string? json, out string problem)
         {
             problem = "";
@@ -155,7 +152,7 @@ namespace Mau.Services
             s.Excluded.RemoveAll(i => !IngredientList.MainNames.Contains(i));
         }
 
-        // ---------- feedback ----------
+        // feedback
 
         // the feedback of a dish (a new one is added if there is none yet)
         public DishFeedback GetFeedback(int dishId)
@@ -193,8 +190,7 @@ namespace Mau.Services
             await SaveAsync();
         }
 
-        // small score used only to break ties in the ranking
-        // thumbs up = +2, thumbs down = -2, cooked = +1
+        // only for ties. up +2, down -2, cooked +1
         public Dictionary<int, int> FeedbackScores()
         {
             Dictionary<int, int> scores = new Dictionary<int, int>();
@@ -207,7 +203,7 @@ namespace Mau.Services
             return scores;
         }
 
-        // ---------- dishes opened and cooked ----------
+        // dishes opened and cooked
 
         // newest first, each dish only once
         public async Task AddOpened(int dishId)
@@ -234,11 +230,10 @@ namespace Mau.Services
             return data.Feedback.Where(f => f.Cooked).OrderByDescending(f => f.CookedOn).ToList();
         }
 
-        // ---------- search history ----------
+        // search history
 
-        // saves the search to the history. if id is the entry we saved last time, that
-        // entry is updated, so typing 5 ingredients does not make 5 history entries.
-        // returns the id of the entry (0 = nothing saved)
+        // save to history. same id = update that entry, not a new one
+        // returns the id (0 if nothing saved)
         public async Task<long> SaveSearch(SavedSearch search, long id)
         {
             data.Current = search;

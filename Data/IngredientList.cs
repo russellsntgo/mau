@@ -1,12 +1,7 @@
 namespace Mau.Data
 {
-    // The ingredient words (lexicon) that the recognizer knows.
-    // Each word, English or Filipino, points to one main ingredient name.
-    // Example: "bawang" -> "garlic", "garlic" -> "garlic"
-    //
-    // The main names are the ingredients used in Data/mau_recipes.json (50 recipes
-    // from Panlasang Pinoy). DishList reads every ingredient line of a recipe and
-    // finds the words from this list in it, ex. "2 lbs pork belly" -> pork.
+    // the lexicon. every word (english or filipino) maps to a main ingredient
+    // ex. bawang -> garlic. main names are the ones in mau_recipes.json
     public static class IngredientList
     {
         // key = word the user types, value = main ingredient name
@@ -148,7 +143,7 @@ namespace Mau.Data
         private static void Add(string mainName, params string[] otherNames)
         {
             MainNames.Add(mainName);
-            Words.Add(mainName, mainName); // Add() will crash if a word is added twice
+            Words.Add(mainName, mainName); // crashes on duplicates, on purpose
             foreach (string word in otherNames)
             {
                 Words.Add(word, mainName);

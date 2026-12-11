@@ -2,7 +2,7 @@
 
 <PageTitle>Catalog - Mau</PageTitle>
 
-<!-- all the dishes in Mau, 5 in a row (like the top of the recipe page, but small) -->
+<!-- all dishes, 5 per row -->
 <div class="container page">
     <h1 class="title">Dish catalog</h1>
     <p class="lead">All @DishList.Dishes.Count dishes in Mau. Every recipe is from Panlasang Pinoy.</p>
@@ -74,9 +74,9 @@
 </div>
 
 @code {
-    string search = "";     // text in the search bar
-    string method = "";     // "" = any method
-    int maxMinutes = 0;     // 0 = any time
+    string search = ""; // text in the search bar
+    string method = ""; // "" = any method
+    int maxMinutes = 0; // 0 = any time
 
     // the dishes that pass the search bar and the dropdowns
     List<Dish> Shown()
@@ -96,8 +96,7 @@
         return list;
     }
 
-    // true if the dish name or one of its ingredients has the text
-    // (ex. "adobo" finds Pork Adobo, "manok" or "chicken" finds the chicken dishes)
+    // matches the dish name or an ingredient (manok works too)
     bool Matches(Dish dish, string text)
     {
         if (dish.Name.ToLower().Contains(text))

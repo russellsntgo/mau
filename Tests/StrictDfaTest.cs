@@ -3,11 +3,8 @@ using Mau.DFA;
 
 namespace Mau.Tests
 {
-    // Checks that R, N and M are strict (complete) DFAs:
-    // - one start state
-    // - for EVERY state and EVERY input symbol there is exactly one next state
-    // - the next state is always a real state of the machine (no missing transitions)
-    // - every state can be reached from the start state
+    // checks R, N and M are complete dfas: every state is reachable
+    // and has exactly one next state for every symbol
     public static class StrictDfaTest
     {
         public static int Run()
@@ -17,7 +14,7 @@ namespace Mau.Tests
             DishNarrowingMachine N = MauMachine.N;
             List<char> sigma = IngredientRecognizer.Alphabet();
 
-            // ---------------- R ----------------
+            // R
             int total = R.TotalStates();
 
             // every word in the lexicon only uses letters, space and hyphen from the alphabet
@@ -89,7 +86,7 @@ namespace Mau.Tests
             Console.WriteLine("R: " + total + " states x " + sigma.Count + " symbols = " + transitions
                 + " transitions, all defined; " + reachedR + " states reachable");
 
-            // ---------------- N ----------------
+            // N
             // BFS from D over all the ingredients
             HashSet<ulong> seenN = new HashSet<ulong>();
             Queue<ulong> queueN = new Queue<ulong>();
@@ -132,8 +129,8 @@ namespace Mau.Tests
                 + " ingredients = " + transitionsN + " transitions, all defined; "
                 + accepting + " accepting, 1 trap state (∅)");
 
-            // ---------------- M = R x N ----------------
-            // the state of M is (q, C, held space). BFS over every reachable state and every symbol.
+            // M = R x N
+            // M state = (q, C, held space). bfs over all of them
             HashSet<(int, ulong, bool)> seenM = new HashSet<(int, ulong, bool)>();
             Queue<(int, ulong, bool)> queueM = new Queue<(int, ulong, bool)>();
             var startM = (IngredientRecognizer.START, N.AllDishes, false);

@@ -23,43 +23,38 @@ namespace Mau.Data
         [JsonPropertyName("dishes")] public List<RecipeJson> Dishes { get; set; } = new List<RecipeJson>();
     }
 
-    // List of the dishes (D) that the program can recommend.
-    // The dishes come from Data/mau_recipes.json (50 recipes from Panlasang Pinoy).
-    // Every ingredient line, ex. "2 lbs pork belly", is turned into a main
-    // ingredient name from IngredientList, ex. "pork".
+    // the 50 dishes (D) from mau_recipes.json (panlasang pinoy)
     public static class DishList
     {
         public static List<Dish> Dishes = new List<Dish>();
         public static string Source = "";
 
-        // the recipe cards do not have a total time, so these are our own estimates
-        // from the steps (marinating and boiling included), in the same order as the
-        // json file (d1 to d50)
+        // no total time on the recipe cards so we estimated these (d1 to d50)
         static int[] minutes = {
-            30, 90, 100, 135, 100,      // d1 - d5
-            20, 30, 30, 110, 110,       // d6 - d10
-            110, 70, 120, 45, 80,       // d11 - d15
-            75, 75, 80, 125, 25,        // d16 - d20
-            25, 45, 50, 75, 80,         // d21 - d25
-            35, 45, 50, 55, 60,         // d26 - d30
-            220, 115, 120, 200, 35,     // d31 - d35
-            35, 30, 45, 110, 135,       // d36 - d40
-            60, 35, 110, 45, 60,        // d41 - d45
-            490, 20, 210, 45, 35,       // d46 - d50 (d46 is marinated overnight)
+            30, 90, 100, 135, 100, // d1 - d5
+            20, 30, 30, 110, 110, // d6 - d10
+            110, 70, 120, 45, 80, // d11 - d15
+            75, 75, 80, 125, 25, // d16 - d20
+            25, 45, 50, 75, 80, // d21 - d25
+            35, 45, 50, 55, 60, // d26 - d30
+            220, 115, 120, 200, 35, // d31 - d35
+            35, 30, 45, 110, 135, // d36 - d40
+            60, 35, 110, 45, 60, // d41 - d45
+            490, 20, 210, 45, 35, // d46 - d50 (d46 is marinated overnight)
         };
 
         // main cooking method of each dish (d1 to d50)
         static string[] methods = {
-            "Pan-fry", "Pan-fry", "Braise", "Braise", "Deep-fry",       // d1 - d5
-            "Sauté", "Sauté", "Simmer", "Braise", "Deep-fry",          // d6 - d10
-            "Soup", "Stew", "Pan-fry", "Soup", "Stew",                 // d11 - d15
-            "Stew", "Simmer", "Braise", "Soup", "Simmer",              // d16 - d20
-            "Soup", "Simmer", "Simmer", "Stew", "Grill",               // d21 - d25
-            "Stir-fry", "Soup", "Stew", "Stew", "Soup",                // d26 - d30
-            "Grill", "Soup", "Stew", "Stew", "Pan-fry",                // d31 - d35
-            "Stir-fry", "Simmer", "Stir-fry", "Stew", "Stew",          // d36 - d40
-            "Deep-fry", "Sauté", "Deep-fry", "Simmer", "Stew",         // d41 - d45
-            "Pan-fry", "Sauté", "Grill", "Soup", "Simmer",             // d46 - d50
+            "Pan-fry", "Pan-fry", "Braise", "Braise", "Deep-fry", // d1 - d5
+            "Sauté", "Sauté", "Simmer", "Braise", "Deep-fry", // d6 - d10
+            "Soup", "Stew", "Pan-fry", "Soup", "Stew", // d11 - d15
+            "Stew", "Simmer", "Braise", "Soup", "Simmer", // d16 - d20
+            "Soup", "Simmer", "Simmer", "Stew", "Grill", // d21 - d25
+            "Stir-fry", "Soup", "Stew", "Stew", "Soup", // d26 - d30
+            "Grill", "Soup", "Stew", "Stew", "Pan-fry", // d31 - d35
+            "Stir-fry", "Simmer", "Stir-fry", "Stew", "Stew", // d36 - d40
+            "Deep-fry", "Sauté", "Deep-fry", "Simmer", "Stew", // d41 - d45
+            "Pan-fry", "Sauté", "Grill", "Soup", "Simmer", // d46 - d50
         };
 
         static DishList()
@@ -126,10 +121,9 @@ namespace Mau.Data
                 throw new Exception("Too many dishes, max is 64");
         }
 
-        // finds the ingredients in one line of a recipe card.
-        // ex. "2 lbs pork belly, skin on"          -> pork
-        //     "Salt and ground black pepper"       -> salt, black pepper
-        //     "4 pieces calamansi or 1 lemon"      -> calamansi (the first choice)
+        // gets the ingredients from one recipe line
+        // "2 lbs pork belly, skin on" -> pork
+        // "4 pieces calamansi or 1 lemon" -> calamansi
         public static List<string> FindIngredients(string line)
         {
             string text = line.ToLower();

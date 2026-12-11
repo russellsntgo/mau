@@ -1,10 +1,5 @@
-<!-- Diagram of the Ingredient Recognizer R as a trie (like Figure 2 in our paper).
-     Every word entered so far is drawn as one tree from q_ε, so names with the same
-     start (ex. "ba" in baboy, bawang, baka) share the same states.
-     The navy path is the word being typed now.
-     q_acc, q_rej and dead are drawn small and faded on the right. To keep it readable the
-     "other" arrows to dead, the delimiter arrows of unfinished names to q_rej, and the arrows
-     from q_acc / q_rej back to q_ε are left out. The transition table under it has all of them. -->
+<!-- R drawn as a trie, words with the same start share states.
+     arrows to dead and from acc/rej back to q_e are hidden, the table has them -->
 
 <div class="zoom-row">
     <button class="btn" @onclick="ZoomOut" title="Make the diagram smaller">−</button>
@@ -44,13 +39,11 @@
             }
         }
 
-        <!-- dead goes to q_rej on "," or Enter (always drawn, navy if the word went this way) -->
+        <!-- dead -> q_rej on "," or enter -->
         <line x1="@EndX()" y1="@(DeadY() - SMALL)" x2="@EndX()" y2="@(RejY() + SMALL + 2)"
               class="line @(wentDead && finishedRej ? "taken" : "faded")" marker-end="url(#@(wentDead && finishedRej ? "arrowRNavy" : "arrowR"))" />
 
-        <!-- the word being typed: a letter that is not in any name goes to dead,
-             "," or Enter after an unfinished name goes to q_rej.
-             these arrows go under the trie so they don't cross the other states -->
+        <!-- current word going to dead or q_rej (drawn under the trie) -->
         @if (wentDead)
         {
             <path d="@Under(LastOnPath(), DeadY())" fill="none" class="line taken" marker-end="url(#arrowRNavy)" />
@@ -81,17 +74,22 @@
             <g class="@(preview.Contains(q) ? "next-state" : "")">
                 <title>@R.StateName(q)@(R.IsFullWord(q) ? " = " + R.Nodes[q].Ingredient : "")@(preview.Contains(q) ? " (possible next letter)" : "")</title>
                 <circle cx="@boxX[q]" cy="@boxY[q]" r="@RADIUS" class="state @StateColor(q) @(q == M.Q ? "current" : "")" />
-                <text x="@boxX[q]" y="@(boxY[q] + 3)" class="state-text tiny">@ShortName(q)</text>
+                @if (R.IsFullWord(q))
+                {
+                    <circle cx="@boxX[q]" cy="@boxY[q]" r="@(RADIUS - 4)" class="ring" />
+                }
+                <text x="@boxX[q]" y="@(boxY[q] + 3)" class="state-text tiny">q@(q)</text>
+                <text x="@boxX[q]" y="@(boxY[q] + RADIUS + 13)" class="state-prefix">"@ShortName(q)"</text>
                 @if (R.IsFullWord(q) && R.Nodes[q].Ingredient != R.Nodes[q].Prefix && !preview.Contains(q))
                 {
-                    <g><text x="@boxX[q]" y="@(boxY[q] + RADIUS + 11)" class="state-sub tiny">(@R.Nodes[q].Ingredient)</text></g>
+                    <g><text x="@boxX[q]" y="@(boxY[q] + RADIUS + 25)" class="state-sub tiny">= @R.Nodes[q].Ingredient</text></g>
                 }
             </g>
         }
 
         @if (moreNext > 0)
         {
-            <g><text x="@(boxX[M.Q] + COL + RADIUS + 6)" y="@(boxY[lastPreview] + RADIUS + 18)" class="line-label small left next-label">+ @moreNext more</text></g>
+            <g><text x="@(boxX[M.Q] + COL + RADIUS + 6)" y="@(boxY[lastPreview] + RADIUS + 40)" class="line-label small left next-label">+ @moreNext more</text></g>
         }
 
         <!-- the inputs on the arrows to q_acc, q_rej and dead -->
@@ -109,7 +107,7 @@
             <g><text x="@Num(UnderLabelX(LastOnPath()))" y="@(RejY() - 7)" class="line-label small navy">, ↵</text></g>
         }
 
-        <!-- q_acc, q_rej and dead: small and faded unless the word being typed went there -->
+        <!-- q_acc, q_rej, dead (faded unless the word went there) -->
         <g class="@(finishedAcc || M.Q == R.ACCEPT ? "" : "faded")">
             <circle cx="@EndX()" cy="@AccY()" r="@(SMALL)" class="state acc @(M.Q == R.ACCEPT ? "current" : "")" />
             <circle cx="@EndX()" cy="@AccY()" r="@(SMALL - 3)" class="ring" />
@@ -126,8 +124,7 @@
     </svg>
 </div>
 
-<!-- the full transition table of the states above: one next state for every symbol.
-     it is closed at first, click the button to open it -->
+<!-- full delta table, closed at first -->
 <details class="dropdown">
     <summary class="btn">Transition table (δ) of R</summary>
 <div class="table-box small-table">
@@ -169,31 +166,31 @@
 
     const int START = IngredientRecognizer.START;
 
-    // sizes (small so a big trie still fits; use the zoom buttons to make it bigger)
+    // sizes, kept small (theres zoom anyway)
     const int RADIUS = 20;
-    const int SMALL = 16;       // radius of q_acc, q_rej and dead
-    const int COL = 66;         // space between letters
-    const int ROW = 50;         // space between branches
+    const int SMALL = 16; // radius of q_acc, q_rej and dead
+    const int COL = 76; // space between letters
+    const int ROW = 74; // space between branches
     const int TOP = 34;
 
     // parent and letter of every trie state (made once)
     static Dictionary<int, int> parent = new Dictionary<int, int>();
     static Dictionary<int, char> letter = new Dictionary<int, char>();
 
-    List<int> states = new List<int>();        // trie states that are drawn
+    List<int> states = new List<int>(); // trie states that are drawn
     Dictionary<int, int> boxX = new Dictionary<int, int>();
     Dictionary<int, int> boxY = new Dictionary<int, int>();
-    List<int> path = new List<int>();          // states of the word being typed
-    List<int> preview = new List<int>();       // next states R can go to from the current state (dashed)
-    int moreNext = 0;                          // next states not drawn (too many)
+    List<int> path = new List<int>(); // states of the word being typed
+    List<int> preview = new List<int>(); // next states R can go to from the current state (dashed)
+    int moreNext = 0; // next states not drawn (too many)
     int lastPreview = 0;
     const int MAX_NEXT = 8;
-    bool wentDead = false;                     // the word went to the dead state
-    bool finishedAcc = false;                  // the word reached q_acc
-    bool finishedRej = false;                  // the word reached q_rej
+    bool wentDead = false; // the word went to the dead state
+    bool finishedAcc = false; // the word reached q_acc
+    bool finishedRej = false; // the word reached q_rej
     int width = 400;
     int height = 200;
-    int rows = 1;               // rows used by the trie
+    int rows = 1; // rows used by the trie
     int maxDepth = 0;
     double zoom = 1;
 
@@ -238,7 +235,7 @@
             path.Add(mv.ToQ);
         }
 
-        // 2b. the letters R can read next from the current state (only while typing a name)
+        // 2b. next letters you could type (dashed)
         preview = new List<int>();
         moreNext = 0;
         if (M.Q != START && R.IsPrefixState(M.Q) && states.Contains(M.Q))
@@ -291,7 +288,7 @@
                 if (i == 0) first = y;
                 last = y;
             }
-            boxY[q] = (first + last) / 2;
+            boxY[q] = first;
         }
         return boxY[q];
     }
@@ -323,7 +320,7 @@
     int RejY() { return TOP + rows * ROW + 24; }
     int DeadY() { return RejY() + 64; }
 
-    // an arrow from the bottom of state q down to the row y, then right to the end column
+    // arrow from under q down to row y, then to the right
     string Under(int q, int y)
     {
         double x1 = boxX[q] + RADIUS * 0.7;
@@ -383,7 +380,7 @@
 
 
 
-    // ---- geometry: lines stop at the edge of the circles ----
+    // geometry: lines stop at the edge of the circles
 
     double EdgeX(double x, double y, double toX, double toY, double extra = 0)
     {
@@ -408,10 +405,10 @@
     // text inside the circle
     string ShortName(int q)
     {
-        if (q == IngredientRecognizer.START) return "q_ε";
+        if (q == IngredientRecognizer.START) return "ε";
         string p = R.Nodes[q].Prefix.Replace(' ', '␣');
-        if (p.Length > 6)
-            return "…" + p.Substring(p.Length - 5);
+        if (p.Length > 9)
+            return "…" + p.Substring(p.Length - 8);
         return p;
     }
 

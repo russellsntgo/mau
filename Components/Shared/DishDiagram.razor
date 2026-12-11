@@ -1,5 +1,4 @@
-<!-- Diagram of the Dish Narrowing Machine N (like Figure 3 and Table 4 in the proposal).
-     The inputs are the ingredients typed so far. All states that can be reached from s0 are shown. -->
+<!-- N diagram, every state you can reach from s0 with the typed ingredients -->
 
 @if (inputs.Count == 0)
 {
@@ -25,8 +24,15 @@ else
     </div>
 }
 
-<div class="diagram-box scroll">
-    <svg width="@width" height="@height" viewBox="0 0 @width @height" class="diagram @(hovered != null ? "hovering" : "")">
+<div class="zoom-row">
+    <button class="btn" @onclick="ZoomOut" title="Make the diagram smaller">−</button>
+    <span class="caption">@((int)Math.Round(zoom * 100))%</span>
+    <button class="btn" @onclick="ZoomIn" title="Make the diagram bigger">+</button>
+    <button class="btn" @onclick="() => zoom = 1">Reset</button>
+</div>
+
+<div class="diagram-box scroll trie-box">
+    <svg width="@Num(width * zoom)" height="@Num(height * zoom)" viewBox="0 0 @width @height" class="diagram @(hovered != null ? "hovering" : "")">
         <defs>
             <marker id="arrowN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse">
                 <path d="M0,0 L10,5 L0,10 z" class="arrowhead" />
@@ -78,7 +84,7 @@ else
             </g>
         }
 
-        <!-- labels of the arrows, on top of the lines (navy ones last so they are on top) -->
+        <!-- arrow labels, navy ones last so they end up on top -->
         @foreach (Arrow a in arrows.OrderBy(a => a.Taken))
         {
             <g><text x="@Num(a.LabelX)" y="@Num(a.LabelY)" class="line-label big @(a.Taken ? "navy" : "") @(a.IsLoop ? "left" : "")">@a.Label</text></g>
@@ -159,26 +165,37 @@ else
     {
         public ulong From;
         public ulong To;
-        public string Path = "";   // svg path
-        public string Label = "";  // the ingredient(s)
+        public string Path = ""; // svg path
+        public string Label = ""; // the ingredient(s)
         public double LabelX;
         public double LabelY;
-        public bool Taken;         // part of the path N took
+        public bool Taken; // part of the path N took
         public bool IsLoop;
     }
 
-    List<string> inputs = new List<string>();                   // ingredients typed so far (the alphabet)
-    List<ulong> states = new List<ulong>();                     // all states drawn
-    Dictionary<ulong, string> names = new Dictionary<ulong, string>();  // s0, s1, s2...
-    Dictionary<ulong, int> level = new Dictionary<ulong, int>();        // column of each state
-    Dictionary<ulong, int> boxX = new Dictionary<ulong, int>();         // left side of the box
-    Dictionary<ulong, int> boxY = new Dictionary<ulong, int>();         // middle of the box
-    List<string> takenMoves = new List<string>();               // moves N made, saved as "from>to"
+    List<string> inputs = new List<string>(); // ingredients typed so far (the alphabet)
+    List<ulong> states = new List<ulong>(); // all states drawn
+    Dictionary<ulong, string> names = new Dictionary<ulong, string>(); // s0, s1, s2...
+    Dictionary<ulong, int> level = new Dictionary<ulong, int>(); // column of each state
+    Dictionary<ulong, int> boxX = new Dictionary<ulong, int>(); // left side of the box
+    Dictionary<ulong, int> boxY = new Dictionary<ulong, int>(); // middle of the box
+    List<string> takenMoves = new List<string>(); // moves N made, saved as "from>to"
     Dictionary<ulong, List<string>> loops = new Dictionary<ulong, List<string>>();
     List<Arrow> arrows = new List<Arrow>();
     int width = 400;
     int height = 220;
-    Arrow? hovered;                                             // arrow under the mouse
+    double zoom = 1;
+
+    void ZoomIn()
+    {
+        if (zoom < 2) zoom += 0.2;
+    }
+
+    void ZoomOut()
+    {
+        if (zoom > 0.41) zoom -= 0.2;
+    }
+    Arrow? hovered; // arrow under the mouse
 
     protected override void OnParametersSet()
     {
@@ -217,7 +234,7 @@ else
             }
         }
 
-        // the path N really took (go through the ingredients in the order they were typed)
+        // the path N actually took
         takenMoves = new List<string>();
         loops = new Dictionary<ulong, List<string>>();
         List<ulong> onPath = new List<ulong>();
@@ -249,8 +266,7 @@ else
             if (i < MAX_STATES || onPath.Contains(order[i]))
                 states.Add(order[i]);
         }
-        // note: the empty set ∅ (dead / trap state of N) is only in the list when
-        // the typed ingredients reach it, that is when no dish has all of them
+        // the empty set only shows up when no dish has all the ingredients
     }
 
     // step 2: name the states s0, s1, s2... and put the empty set last
@@ -317,7 +333,7 @@ else
     {
         arrows = new List<Arrow>();
 
-        // every state gets a move for every ingredient, so the diagram is a complete DFA.
+        // every state has a move for every ingredient (complete dfa).
         // ingredients that go to the same state share one arrow.
         List<Arrow> moves = new List<Arrow>();
         foreach (ulong s in states)
@@ -359,7 +375,7 @@ else
         int lane = 0; // each arrow inside the same column gets its own lane
         foreach (Arrow a in moves)
         {
-            // spread the arrows along the side of the box so they don't start at the same point
+            // spread the arrows out along the side of the box
             List<Arrow> outs = moves.Where(m => m.From == a.From).OrderBy(m => boxY[m.To]).ToList();
             List<Arrow> ins = moves.Where(m => m.To == a.To).OrderBy(m => boxY[m.From]).ToList();
             double x1 = boxX[a.From] + BOX_W;
@@ -370,7 +386,7 @@ else
             if (x2 > x1)
             {
                 // straight line to the next column.
-                // the label goes at a different place on each line so they don't cover each other
+                // move the label a bit on each line so they dont overlap
                 a.Path = "M " + Num(x1) + " " + Num(y1) + " L " + Num(x2 - 1) + " " + Num(y2);
                 double t = 0.5;
                 if (outs.Count > 1)

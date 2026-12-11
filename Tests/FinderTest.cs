@@ -37,7 +37,7 @@ namespace Mau.Tests
         {
             failed = 0;
 
-            // ---------- parser (uses R) ----------
+            // parser (uses R)
             Check(IngredientParser.Parse("toyo").Ingredient == "soy sauce", "toyo is soy sauce");
             Check(IngredientParser.Parse("  Soy   SAUCE  ").Ingredient == "soy sauce", "spaces and capitals");
             Check(IngredientParser.Parse("garlic.").Ingredient == "garlic", "punctuation removed");
@@ -69,7 +69,7 @@ namespace Mau.Tests
             Check(IngredientParser.Autocomplete("qqq", 6).Count == 0, "no autocomplete for qqq");
             Check(IngredientParser.Autocomplete("", 6).Count == 0, "no autocomplete for empty");
 
-            // ---------- recipes from mau_recipes.json ----------
+            // recipes from mau_recipes.json
             Check(DishList.Dishes.Count == 50, "50 dishes in the json");
             Check(DishList.Dishes.All(d => d.Ingredients.Count > 0 && d.Steps.Count > 0 && d.SourceUrl.StartsWith("https://panlasangpinoy.com/")), "every dish has ingredients, steps and a source");
             Check(DishList.FindIngredients("2 lbs pork belly, skin on").SequenceEqual(new[] { "pork" }), "pork belly is pork");
@@ -93,7 +93,7 @@ namespace Mau.Tests
             FinderResult pataResult = DishFinder.MakeResult(pata, new List<string> { "pork" });
             Check(pataResult.Total == pata.Ingredients.Count - 1 && !pataResult.Missing.Contains("star anise"), "optional is not missing");
 
-            // ---------- search ----------
+            // search
             // with no ingredients, all dishes are shown
             Check(DishFinder.Search(Input(new string[0], new string[0])).Count == DishList.Dishes.Count, "empty search shows all");
 
@@ -118,7 +118,7 @@ namespace Mau.Tests
             List<FinderResult> noSoy = DishFinder.Search(Input(new[] { "chicken" }, new[] { "soy sauce" }));
             Check(!Names(noSoy).Contains("Chicken Adobo") && noSoy.All(r => !r.Dish.HasIngredient("soy sauce")), "no soy sauce at all");
 
-            // ---------- ranking ----------
+            // ranking
             List<FinderResult> a = DishFinder.Search(Input(new[] { "garlic" }, new string[0]));
             List<FinderResult> b = DishFinder.Search(Input(new[] { "garlic" }, new string[0]));
             Check(Names(a).SequenceEqual(Names(b)), "ranking is always the same");
@@ -158,7 +158,7 @@ namespace Mau.Tests
             Check(DishFinder.Search(quick).All(r => r.Dish.Method == "Soup") && DishFinder.Search(quick).Count > 0, "method filter");
             Check(DishList.Dishes.All(d => d.Method != ""), "every dish has a method");
 
-            // ---------- saved data ----------
+            // saved data
             string problem;
             Check(UserData.Parse(null, out problem).History.Count == 0 && problem == "", "no saved data");
             UserData.Parse("not json {", out problem);

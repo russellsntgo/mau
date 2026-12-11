@@ -2,17 +2,14 @@ using Mau.Models;
 
 namespace Mau.DFA
 {
-    // Dish Narrowing Machine N
-    // The input is an ingredient and the state is the set C of dishes that are still possible.
-    // The set is saved as a ulong where bit i means dish d(i+1) is in the set.
-    // delta(C, x) = C AND Dish(x)
-    // start state = all dishes, accepting if C is not empty
+    // machine N. input = an ingredient, state = set C of dishes still possible
+    // C is a ulong, bit i is dish d(i+1). delta(C, x) = C & Dish(x)
     public class DishNarrowingMachine
     {
         public List<Dish> Dishes;
         public ulong AllDishes;
 
-        // for each ingredient, the set of dishes that use it
+        // ingredient -> bits of the dishes that use it
         private Dictionary<string, ulong> dishesWith = new Dictionary<string, ulong>();
 
         public DishNarrowingMachine(List<Dish> dishes)
@@ -41,7 +38,7 @@ namespace Mau.DFA
             return 0;
         }
 
-        // the transition function
+        // delta
         public ulong NextState(ulong c, string ingredient)
         {
             return c & DishesWith(ingredient);
@@ -52,7 +49,7 @@ namespace Mau.DFA
             return c != 0;
         }
 
-        // counts how many dishes are in the set (number of 1 bits)
+        // count the 1 bits
         public static int CountDishes(ulong c)
         {
             int count = 0;
@@ -75,7 +72,7 @@ namespace Mau.DFA
             return list;
         }
 
-        // shows the set like {d1,d2,d5}
+        // prints it like {d1,d2,d5}
         public string SetToString(ulong c, int max)
         {
             if (c == 0)

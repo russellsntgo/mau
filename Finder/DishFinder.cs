@@ -6,10 +6,10 @@ namespace Mau.Finder
     // what the user is searching for
     public class SearchInput
     {
-        public List<string> Included = new List<string>();   // ingredients the user has
-        public List<string> Excluded = new List<string>();   // ingredients the user does not want
-        public int MaxMinutes = 0;                            // 0 = any time
-        public string Method = "";                            // "" = any method
+        public List<string> Included = new List<string>(); // ingredients the user has
+        public List<string> Excluded = new List<string>(); // ingredients the user does not want
+        public int MaxMinutes = 0; // 0 = any time
+        public string Method = ""; // "" = any method
         public Dictionary<int, int> Feedback = new Dictionary<int, int>(); // dish id -> feedback score
     }
 
@@ -17,8 +17,8 @@ namespace Mau.Finder
     public class FinderResult
     {
         public Dish Dish = new Dish();
-        public List<string> Have = new List<string>();        // recipe ingredients the user has
-        public List<string> Missing = new List<string>();     // recipe ingredients the user still needs
+        public List<string> Have = new List<string>(); // recipe ingredients the user has
+        public List<string> Missing = new List<string>(); // recipe ingredients the user still needs
         public int FeedbackScore;
 
         public int Total
@@ -32,12 +32,7 @@ namespace Mau.Finder
         }
     }
 
-    // The Dish Finder search.
-    // 1. DFA part: the included ingredients are read by N (Dish Narrowing Machine).
-    //    N starts in D (all dishes) and every ingredient x moves it to C ∩ Dish(x).
-    //    The dishes in the final state C are the matches.
-    // 2. After N: avoided ingredients and the time/method filters remove dishes,
-    //    then the list is sorted.
+    // search: N reads the ingredients, then we filter and sort
     public static class DishFinder
     {
         // runs N on the included ingredients and returns its final state C
@@ -63,8 +58,7 @@ namespace Mau.Finder
             return results;
         }
 
-        // every dish (not only the ones N accepted), used for "Browse all dishes"
-        // and the "More dishes you can try" panel
+        // all dishes, for browse all and "more dishes you can try"
         public static List<FinderResult> BrowseAll(SearchInput input)
         {
             List<FinderResult> results = new List<FinderResult>();
@@ -100,8 +94,7 @@ namespace Mau.Finder
             return r;
         }
 
-        // which ingredients the user has or still needs for one dish.
-        // optional ingredients (ex. "star anise (optional)") are not counted
+        // have / missing for one dish, optional ones are skipped
         public static FinderResult MakeResult(Dish dish, List<string> included)
         {
             FinderResult r = new FinderResult();
@@ -116,15 +109,10 @@ namespace Mau.Finder
             return r;
         }
 
-        // ranking:
-        // 1. bigger part of the recipe you have (have / total)
-        // 2. fewer missing ingredients
-        // 3. shorter cooking time
-        // 4. feedback (thumbs up / cooked) only breaks ties
-        // 5. name a-z so the order is always the same
+        // ranking: bigger share you have, fewer missing, faster, feedback, name
         public static int Compare(FinderResult a, FinderResult b)
         {
-            // compare a.Have / a.Total with b.Have / b.Total without decimals
+            // cross multiply so no decimals
             int left = a.Have.Count * b.Total;
             int right = b.Have.Count * a.Total;
             if (left != right)
@@ -142,10 +130,7 @@ namespace Mau.Finder
             return a.Dish.Name.CompareTo(b.Dish.Name);
         }
 
-        // the "Sort by" box on the results page.
-        //   "best"    = normal ranking (Compare)
-        //   "missing" = fewest missing ingredients first
-        //   "time"    = quickest first
+        // for the "Sort by" box: best, missing or time
         public static void SortBy(List<FinderResult> results, string mode)
         {
             results.Sort((a, b) =>

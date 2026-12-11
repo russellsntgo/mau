@@ -2,7 +2,7 @@ using Mau.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 
-// the whole app (and the DFA) runs in the browser, so it can be put on GitHub Pages
+// everything runs in the browser so it works on github pages
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<Routes>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");

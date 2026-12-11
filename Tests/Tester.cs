@@ -4,8 +4,8 @@ using Mau.Models;
 
 namespace Mau.Tests
 {
-    // Test cases from the "Testing the machine" part of our proposal.
-    // To run: dotnet run -- --test
+    // test cases from the testing part of our proposal
+    // run: dotnet run --project Tests
     public static class Tester
     {
         static int failed = 0;
@@ -27,7 +27,7 @@ namespace Mau.Tests
             return names;
         }
 
-        // the folder with Mau.csproj (the tests can be run from the main folder or from Tests)
+        // folder with Mau.csproj (works from the main folder or from Tests)
         public static string ProjectFolder()
         {
             string folder = Directory.GetCurrentDirectory();

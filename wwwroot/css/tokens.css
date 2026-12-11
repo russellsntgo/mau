@@ -1,33 +1,33 @@
-/* Mau — generated from tokens.json */
+/* mau brand colors and spacing (from tokens.json) */
 :root, [data-theme="light"] {
-  --atsuete-500: #d4562a; /* Signature brand orange (annatto). Logo, illustrations, large headings 24px+ and decorative blocks. Not for small text on white (4.07:1). */
-  --atsuete-600: #b5431c; /* Primary buttons and links. White text on it 5.55:1; as text on gata-50 5.16:1. */
-  --atsuete-100: #fbe3d8; /* Tint for selected ingredient chips and soft highlights; pair with atsuete-600 text (4.51:1). */
-  --mangga-400: #f2b33d; /* Accent (ripe mango). Match-score badges, stars, small highlights. Use adobo-900 text on it (8.67:1), never white. */
-  --mangga-100: #fce9c4; /* Soft accent fill for tips and empty-state panels; adobo-900 text. */
-  --pandan-600: #2e7d4f; /* Secondary (pandan leaf). 'You have this' ingredient marks and success states. White text 5.05:1. */
-  --pandan-100: #e3f1e8; /* Background for matched-ingredient pills; text in pandan-800. */
-  --pandan-800: #1f5a37; /* Text on pandan-100 (6.99:1). */
-  --ube-500: #6e4e9e; /* Tertiary (ube). Category tags like 'Sabaw' or 'Prito'; use sparingly. White text 6.47:1. */
-  --ube-100: #eee7f6; /* Tag background; text in ube-700. */
-  --ube-700: #4f3778; /* Text on ube-100 (8.09:1). */
-  --adobo-900: #2e1d14; /* Ink (soy-dark brown). Body text and headings on gata-50 (14.99:1); footer background. */
-  --adobo-600: #6b5546; /* Muted text: captions, helper text, meta info (6.48:1 on gata-50). */
-  --gata-50: #fbf6ee; /* Page background (coconut cream). */
-  --white: #ffffff; /* Cards, inputs and raised surfaces on gata-50. */
-  --line: #e8ddcc; /* Hairline borders and dividers on cards and inputs. */
-  --error: #b3261e; /* Error text and missing-ingredient warnings only (6.08:1 on gata-50). */
-  --shadow-card: 0 2px 8px rgba(46, 29, 20, 0.08); /* Dish cards at rest; lift to 0 6px 20px on hover. */
+  --atsuete-500: #d4562a; /* brand orange */
+  --atsuete-600: #b5431c; /* buttons and links */
+  --atsuete-100: #fbe3d8; /* selected chips */
+  --mangga-400: #f2b33d; /* accent (badges) */
+  --mangga-100: #fce9c4; /* tips background */
+  --pandan-600: #2e7d4f; /* you have this */
+  --pandan-100: #e3f1e8; /* matched pill background */
+  --pandan-800: #1f5a37; /* text on pandan-100 */
+  --ube-500: #6e4e9e; /* tags */
+  --ube-100: #eee7f6; /* tag background */
+  --ube-700: #4f3778; /* text on ube-100 */
+  --adobo-900: #2e1d14; /* main text */
+  --adobo-600: #6b5546; /* muted text */
+  --gata-50: #fbf6ee; /* page background */
+  --white: #ffffff; /* cards and inputs */
+  --line: #e8ddcc; /* borders */
+  --error: #b3261e; /* errors, missing items */
+  --shadow-card: 0 2px 8px rgba(46, 29, 20, 0.08); /* cards */
 }
 :root {
-  --space-1: 4px; /* Icon-to-label gaps, chip inner gaps. */
-  --space-2: 8px; /* Between chips; tight stacks. */
-  --space-4: 16px; /* Card padding on mobile; form field spacing. */
-  --space-6: 24px; /* Card padding on desktop; grid gutters. */
-  --space-12: 48px; /* Between page sections. */
-  --radius-sm: 8px; /* Inputs and small tags. */
-  --radius-lg: 16px; /* Dish cards, panels, images. */
-  --radius-pill: 999px; /* Ingredient chips and buttons. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-12: 48px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
   --font-display: "Poppins", Arial, sans-serif;
   --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
   --text-display: 700 48px/56px var(--font-display);

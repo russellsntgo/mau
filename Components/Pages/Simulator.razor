@@ -1,9 +1,7 @@
 @page "/simulator"
 @implements IDisposable
 
-@* This is the original Mau DFA demo. It was the home page before,
-   now it is its own page. Nothing in it was changed except the header,
-   which moved to MainLayout so every page has it. *@
+@* the old home page (dfa demo), moved to its own page *@
 
 <PageTitle>DFA Simulator - Mau</PageTitle>
 
@@ -205,12 +203,12 @@
 @code {
     string[] examples = { "manok, bawang, toyo,", "baboy, sampalok,", "gata, sili,", "chiken, egg," };
 
-    string text = "";                          // text in the text box
-    MauMachine machine = new MauMachine();     // machine after reading all the text
-    MauMachine shown = new MauMachine();       // machine shown on the page (different when using the replay slider)
-    int step = 0;                              // position of the replay slider
+    string text = ""; // text in the text box
+    MauMachine machine = new MauMachine(); // machine after reading all the text
+    MauMachine shown = new MauMachine(); // machine shown on the page (different when using the replay slider)
+    int step = 0; // position of the replay slider
     string message = "M starts in (q_ε, D).";
-    CancellationTokenSource? typing;           // for the example buttons
+    CancellationTokenSource? typing; // for the example buttons
 
     // called every time the text changes
     void UpdateText(string newText)

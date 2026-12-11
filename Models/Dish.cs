@@ -5,7 +5,7 @@ namespace Mau.Models
         public int Id { get; set; }
         public string Name { get; set; } = "";
         public string Description { get; set; } = "";
-        public int CookTime { get; set; } // total time in minutes (our estimate from the steps, includes marinating)
+        public int CookTime { get; set; } // minutes, we estimated this from the steps
         public int? Servings { get; set; } // null if the recipe card does not say
         public string SourceUrl { get; set; } = "";
         public string Notes { get; set; } = "";

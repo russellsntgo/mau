@@ -2,19 +2,17 @@ using Mau.Data;
 
 namespace Mau.DFA
 {
-    // one state of the trie. the state number is its index in the Nodes list
+    // a state of the trie. its number is just its index in Nodes
     public class TrieNode
     {
-        public string Prefix = "";                                  // letters read so far
+        public string Prefix = ""; // letters read so far
         public Dictionary<char, int> Next = new Dictionary<char, int>(); // transitions
-        public string? Ingredient;                                  // not null if the prefix is a full word
-        public List<string> Words = new List<string>();             // words that start with this prefix (for suggestions)
+        public string? Ingredient; // not null if the prefix is a full word
+        public List<string> Words = new List<string>(); // words that start with this prefix (for suggestions)
     }
 
-    // Ingredient Recognizer R
-    // It is a trie DFA that reads one character at a time.
-    // States: q_e (start), one state per prefix, dead, q_acc and q_rej.
-    // A comma or Enter after a full word goes to q_acc, otherwise to q_rej.
+    // machine R, a trie dfa that reads one char at a time
+    // states: q_e, one per prefix, dead, q_acc, q_rej
     public class IngredientRecognizer
     {
         public const int START = 0;
@@ -28,7 +26,7 @@ namespace Mau.DFA
         {
             Nodes.Add(new TrieNode()); // state 0 = q_e
 
-            // sort the words so the state numbers are always the same
+            // sorted so the state numbers stay the same every run
             List<string> words = IngredientList.Words.Keys.ToList();
             words.Sort(StringComparer.Ordinal);
 
@@ -37,13 +35,13 @@ namespace Mau.DFA
                 AddWord(word, IngredientList.Words[word]);
             }
 
-            // the last 3 states come after all the trie states
+            // dead, acc and rej go after the trie states
             DEAD = Nodes.Count;
             ACCEPT = Nodes.Count + 1;
             REJECT = Nodes.Count + 2;
         }
 
-        // adds one word to the trie, making new states if needed
+        // add a word, only makes new states when needed
         private void AddWord(string word, string ingredient)
         {
             int q = START;
@@ -70,7 +68,7 @@ namespace Mau.DFA
             return Nodes.Count + 3; // + dead, q_acc, q_rej
         }
 
-        // ---- the alphabet ----
+        // alphabet
 
         public static bool IsLetter(char c)
         {
@@ -82,7 +80,7 @@ namespace Mau.DFA
             return c == ',' || c == '\n';
         }
 
-        // all the symbols of the alphabet in order: a-z, ñ, space, hyphen, comma, Enter
+        // sigma: a-z, ñ, space, -, comma, enter (31)
         public static List<char> Alphabet()
         {
             List<char> sigma = new List<char>();
@@ -101,7 +99,7 @@ namespace Mau.DFA
             return IsLetter(c) || c == ' ' || c == '-' || IsDelimiter(c);
         }
 
-        // ---- checking states ----
+        // state checks
 
         public bool IsPrefixState(int q)
         {
@@ -119,10 +117,10 @@ namespace Mau.DFA
             return q == START || q == ACCEPT || q == REJECT;
         }
 
-        // the transition function delta(q, c)
+        // delta(q, c)
         public int NextState(int q, char c)
         {
-            // after q_acc or q_rej we start again like in q_e
+            // acc/rej work like the start state
             if (q == ACCEPT || q == REJECT)
                 q = START;
 

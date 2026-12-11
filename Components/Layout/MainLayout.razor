@@ -84,8 +84,7 @@
         InvokeAsync(StateHasChanged);
     }
 
-    // "Find dishes" is the home page and the results page
-    // "Find dishes" goes to the top of the home page (not to "How it works" or "Behind Mau")
+    // "Find dishes" is active on home and results, and goes to the top
     async Task GoTop()
     {
         await JS.InvokeVoidAsync("window.scrollTo", 0, 0);

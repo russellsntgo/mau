@@ -270,10 +270,10 @@
 
     ElementReference inputBox;
     List<string> suggestions = new List<string>();
-    int highlight = -1;            // suggestion picked with the arrow keys
+    int highlight = -1; // suggestion picked with the arrow keys
     bool hideList = false;
-    FinderResult? top;             // best dish so far
-    List<FinderResult> others = new List<FinderResult>();  // next 5 dishes
+    FinderResult? top; // best dish so far
+    List<FinderResult> others = new List<FinderResult>(); // next 5 dishes
     int matchCount = 0;
     string notice = "";
     List<string> lastAdded = new List<string>();
@@ -394,7 +394,7 @@
         await SearchChanged();
     }
 
-    // ---------- typing ----------
+    // typing
 
     // runs after every key (State.InputText already has the new text)
     async Task OnInput()
@@ -536,7 +536,7 @@
         return true;
     }
 
-    // ---------- chips ----------
+    // chips
 
     async Task RemoveChip(Chip chip)
     {
@@ -570,13 +570,13 @@
         State.Chips.Clear();
         State.Unknown.Clear();
         State.InputText = "";
-        State.HistoryId = 0;   // the old search stays in the history
+        State.HistoryId = 0; // the old search stays in the history
         UpdateSuggestions();
         notice = "";
         await SearchChanged();
     }
 
-    // ---------- buttons ----------
+    // buttons
 
     async Task FindDishes()
     {

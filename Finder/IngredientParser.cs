@@ -6,17 +6,15 @@ namespace Mau.Finder
     // one thing the user typed in the Dish Finder, ex. "toyo" or "no pork"
     public class ParsedEntry
     {
-        public string Typed = "";         // cleaned text the user typed
-        public string Word = "";          // the ingredient word without "no" / "without"
-        public string? Ingredient;        // main ingredient name if R accepted it, else null
-        public bool Excluded;             // true for "no pork", "without pork", "-pork"
-        public string? Suggestion;        // "did you mean" word if it is a typo (never used automatically)
+        public string Typed = ""; // cleaned text the user typed
+        public string Word = ""; // the ingredient word without "no" / "without"
+        public string? Ingredient; // main ingredient name if R accepted it, else null
+        public bool Excluded; // true for "no pork", "without pork", "-pork"
+        public string? Suggestion; // "did you mean" word if it is a typo (never used automatically)
     }
 
-    // Turns what the user typed into ingredients.
-    // The recognizing is done by R (the trie DFA in MauMachine). This class only
-    // cleans the text before giving it to R, and finds typo suggestions when R rejects a word.
-    // The typo part (edit distance) is NOT part of the DFA.
+    // cleans what the user typed and gives it to R.
+    // the typo suggestion (edit distance) is extra, not part of the dfa
     public static class IngredientParser
     {
         static string[] excludeWords = { "no ", "without ", "avoid ", "walang " };
@@ -64,8 +62,7 @@ namespace Mau.Finder
             return entry;
         }
 
-        // runs R on the word followed by a comma.
-        // if R goes to q_acc, the word is an ingredient
+        // add a comma and run R. q_acc = its an ingredient
         public static string? Recognize(string word)
         {
             MauMachine m = MauMachine.RunText(word + ",");
@@ -74,7 +71,7 @@ namespace Mau.Finder
             return null;
         }
 
-        // lowercase, keep only the symbols R knows, and only one space between words
+        // lowercase, only R's symbols, single spaces
         public static string Clean(string text)
         {
             string result = "";
@@ -103,8 +100,7 @@ namespace Mau.Finder
             return forms;
         }
 
-        // words that start with what the user is typing (autocomplete).
-        // R is run on the text and the suggestions come from the state it ends in.
+        // autocomplete: run R, use the words saved in the state it stops at
         public static List<string> Autocomplete(string text, int max)
         {
             string word = Clean(text);
@@ -144,8 +140,7 @@ namespace Mau.Finder
             return result;
         }
 
-        // the closest word in the lexicon (for typos like "chiken").
-        // returns null if nothing is close enough
+        // closest word for typos like "chiken", null if nothing is close
         public static string? ClosestWord(string word)
         {
             if (word.Length < 3)
@@ -183,7 +178,7 @@ namespace Mau.Finder
             return null;
         }
 
-        // edit distance (insert, delete, replace, swap two letters next to each other)
+        // edit distance, a swap counts as 1
         public static int Distance(string a, string b)
         {
             int[,] d = new int[a.Length + 1, b.Length + 1];

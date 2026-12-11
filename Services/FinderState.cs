@@ -5,9 +5,9 @@ namespace Mau.Services
     // an ingredient chip in the Dish Finder
     public class Chip
     {
-        public string Ingredient = "";   // main name, ex. "soy sauce"
-        public string Typed = "";        // what the user typed, ex. "toyo"
-        public bool Excluded;            // true = avoid this ingredient
+        public string Ingredient = ""; // main name, ex. "soy sauce"
+        public string Typed = ""; // what the user typed, ex. "toyo"
+        public bool Excluded; // true = avoid this ingredient
 
         public string Label()
         {
@@ -19,13 +19,11 @@ namespace Mau.Services
     public class UnknownEntry
     {
         public string Typed = "";
-        public string? Suggestion;      // "did you mean" word, null if none or dismissed
-        public bool Excluded;           // typed as "no ..."
+        public string? Suggestion; // "did you mean" word, null if none or dismissed
+        public bool Excluded; // typed as "no ..."
     }
 
-    // The current search of the Dish Finder.
-    // It is kept for the whole visit (one per browser tab), so the search is still
-    // there after opening a recipe and going back.
+    // the current search, kept while you go to other pages
     public class FinderState
     {
         public List<Chip> Chips = new List<Chip>();
@@ -33,13 +31,13 @@ namespace Mau.Services
         public int MaxMinutes = 0;
         public string Method = "";
         public string InputText = "";
-        public string Sort = "best";      // "best", "missing" or "time"
-        public bool ShowAll = false;      // "Browse all dishes"
+        public string Sort = "best"; // "best", "missing" or "time"
+        public bool ShowAll = false; // "Browse all dishes"
 
-        // "chiken -> chicken" suggestions the user closed, so we don't show them again
+        // typo suggestions the user closed
 
-        public bool Touched = false;     // the user changed something in this visit
-        public long HistoryId = 0;       // history entry that is being updated
+        public bool Touched = false; // the user changed something in this visit
+        public long HistoryId = 0; // history entry that is being updated
 
         public List<string> Included()
         {
